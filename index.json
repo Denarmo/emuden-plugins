@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 94,
-  "generated": "2026-11-23T03:56:26Z",
-  "expires": "2027-03-23T03:56:26Z",
+  "sequence": 95,
+  "generated": "2026-12-09T23:09:06Z",
+  "expires": "2027-04-08T23:09:06Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -318,7 +318,7 @@
       "download_size": {
         "windows-x86_64": 118536835,
         "linux-x86_64": 161991874,
-        "android-arm64": 0
+        "android-arm64": 8415986
       },
       "download_hosts": [
         "github.com"
@@ -1270,7 +1270,7 @@
       "download_size": {
         "windows-x86_64": 1439917,
         "linux-x86_64": 2541989,
-        "android-arm64": 2123712
+        "android-arm64": 22173784
       },
       "download_hosts": [
         "github.com"
@@ -1766,14 +1766,16 @@
         "size": 1149
       },
       "download_size": {
-        "android-arm64": 0
+        "android-arm64": 96604504
       },
-      "download_hosts": []
+      "download_hosts": [
+        "github.com"
+      ]
     },
     {
       "id": "emuden.switch2",
       "name": "Nintendo Switch 2 and Switch",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "kind": "console",
       "engine": "switch2",
       "publisher": "EmuDEN",
@@ -1815,14 +1817,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.switch2-1.2.1.emuplugin",
-        "sha256": "864ef820f7531933e14352cbf95f9555b2ee1323eb9f6316703d6ac793cf397f",
-        "size": 1641
+        "url": "packages/emuden.switch2-1.2.2.emuplugin",
+        "sha256": "cbfcff58492b5ee0e5f96e7e176ccae2543df1ca4fe458900925331ddd6ff5ac",
+        "size": 1639
       },
       "download_size": {
         "windows-x86_64": 51773945,
         "linux-x86_64": 6307866,
-        "android-arm64": 0
+        "android-arm64": 14763135
       },
       "download_hosts": [
         "github.com"
@@ -2437,6 +2439,7 @@
     "1183afd1a3103b5ca22163b39a2bc7be3cb373c22cebc30a44600c91623715af",
     "14928aa53aeb8dece93e12103f64e88f89a3ff9806c92746813b8b6eacf731df",
     "163ee0f6dc59ff55e1ab9f7d9bef3fdfab3b1f616b599cb27a04c40f650da268",
+    "179ab8b4dc8f9223b70a1e4287c55a090b36ee376242186a60211100158462f1",
     "1a450970aa7f99998e51d7ca7a19c7377b427cbe039a096f42bc4dbeceddf269",
     "1c8c6e813942b3444971af73d86a257d322119df4f8bc475df7dd6bd4e8a985d",
     "1cc2d385177d75ca5cd4302bdb221561252d92bfc0c6abd13790c3d8655ac675",
@@ -2542,6 +2545,7 @@
     "d1c9d8cd3c68a7c3e87b637fb4476b406e98c4c1813de4335480e41f5c5a9f90",
     "d1ea569b267d9a211980c8ea4683a6437519963f630324486394ecde28ea4a01",
     "d2096cac92e7c3bd0c768eb800ad588c85c0765c94284dc6da705af081a4db44",
+    "d2a6bdc66eb4d9d94a7c1fdfa131c1855d0e14048405590a9525cf33b07ece8f",
     "d6620e03da13317513f62e09d04489d2f48e1216402eaed805ccce68d63c05de",
     "d762da9f1bdc4d246ee322dec5776d10c9ddf2380180189b1df011c8968b3de4",
     "d7b1d3e29e2053ef458b94e280f26ceb016db5beb05881227411056f5d25a3fa",
@@ -2557,6 +2561,8 @@
     "ea0cf4c18dfa3f6f35dc77e01bfb38b4d94e98f623ae5284f4d333fde784382c",
     "ef1d32c6f97e33649d8ffd65d2f4dfc074546a962aa9006f8aef6593d8a66f1f",
     "ef8fe0ac80d5cc9d95d480cb5ab3456be80e72f185ff9b3b865cd8abea9717b7",
+    "f34b9020d2f2f6d2a82d3a0c27a1327d44a19ae9325fcb837151f0095231b1a9",
+    "f3be2c0129a95f8c097e2f8a705c3596e42fd7e4a70301746844983d642ef3c0",
     "f3eb67982046ccc51cd3af044ea4764406c0a11572038ea6d8b26ad776a36918",
     "fa5972c111bee5b129dfbad347c1ee09c95a6e381057c9f5f0158e2282dea6e5",
     "ffe1b42c1b4d49b952585c98be42d718de8d410d0e370642c159cc1d3d7f7ea5"

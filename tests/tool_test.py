@@ -144,6 +144,21 @@ class Tool(unittest.TestCase):
                                                        "jdoe", folder.parent)
                 self.assertEqual(errors, [])
 
+    def test_switch2_engine_android_apk(self):
+        manifest = copy.deepcopy(plugin_tool.load_json(REPO / "plugins" / "emuden.switch2" / "plugin.json"))
+        self.assertEqual(problems(manifest, "official"), [])
+        self.assertEqual(plugin_tool.code_class(manifest), "cores")
+        self.assertIn("android-arm64", plugin_tool.usable_platforms(manifest))
+
+        bad_archive = copy.deepcopy(manifest)
+        bad_archive["components"][0]["android"]["apk"]["archive"] = "zip"
+        self.assertTrue(any("android.apk" in p for p in problems(bad_archive, "official")))
+
+        missing_android = copy.deepcopy(manifest)
+        del missing_android["components"][0]["android"]
+        self.assertTrue(any("android" in p for p in problems(missing_android, "official")))
+        self.assertNotIn("android-arm64", plugin_tool.usable_platforms(missing_android))
+
 
 if __name__ == "__main__":
     unittest.main()

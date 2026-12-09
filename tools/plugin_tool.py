@@ -183,8 +183,9 @@ def validate_manifest(manifest, repo, trust="third-party", namespace=None, folde
             if apk is None and not android.get("store"):
                 err(f"{path}.android", "needs apk or store")
             if apk is not None and (not apk.get("sha256") or apk.get("size", 0) < 1
+                                    or apk.get("archive") != "none"
                                     or not str(apk.get("url", "")).startswith("https://")):
-                err(f"{path}.android.apk", "must be a pinned https download (url, sha256, size)")
+                err(f"{path}.android.apk", "must be a pinned https download (url, sha256, size, archive: none)")
 
         if kind_of == "engine-app":
             if not isinstance(component.get("ecp"), dict):
@@ -437,6 +438,8 @@ def build_index(repo, args):
             for component in manifest.get("components", []):
                 download = component.get("downloads", {}).get(platform) or \
                     component.get("downloads", {}).get("any")
+                if download is None and platform.startswith("android-"):
+                    download = (component.get("android") or {}).get("apk")
                 if download and "url" in download:
                     total += download.get("size", 0)
                     hosts.add(url_host(download["url"]))
@@ -496,10 +499,14 @@ def build_index(repo, args):
         index["addons"] = {"url": "addons.json", "sha256": sha256_file(addons),
                            "size": addons.stat().st_size}
     index["trusted_component_sha256"] = sorted({
-        download["sha256"]
+        sha
         for folder in plugin_folders(repo)
         for component in load_json(folder / "plugin.json").get("components", [])
-        for download in component.get("downloads", {}).values() if download.get("sha256")
+        for sha in (
+            [d.get("sha256") for d in component.get("downloads", {}).values()]
+            + [((component.get("android") or {}).get("apk") or {}).get("sha256")]
+        )
+        if sha
     }) if trust in ("bundled", "official") else []
     index["revoked"] = previous.get("revoked", [])
     index["blocked_sha256"] = previous.get("blocked_sha256", [])
