@@ -8,7 +8,7 @@
     "id": { "$ref": "#/$defs/plugin_id" },
     "name": { "type": "string", "minLength": 1, "maxLength": 512 },
     "version": { "$ref": "#/$defs/version" },
-    "kind": { "enum": ["console", "player-pack", "tweak-tool", "feature", "interface"] },
+    "kind": { "enum": ["console", "player-pack", "tweak-tool", "feature", "interface", "gpu-driver"] },
     "icon": { "type": "string" },
     "interface": { "$ref": "#/$defs/home_look" },
     "interfaces": { "type": "array", "minItems": 1, "maxItems": 16, "items": { "$ref": "#/$defs/home_look" } },
@@ -483,7 +483,7 @@
       "required": ["id", "type", "name"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_+-]{0,63}$" },
-        "type": { "enum": ["libretro-core", "engine", "tool", "system-files", "engine-app"] },
+        "type": { "enum": ["libretro-core", "engine", "tool", "system-files", "engine-app", "gpu-driver"] },
         "cores": { "type": "array", "items": { "type": "string" } },
         "name": { "type": "string", "minLength": 1 },
         "version": { "type": "string" },

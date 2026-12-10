@@ -400,3 +400,43 @@ def validate_feature(manifest, trust, folder, err):
         err("feature.file_types", "needed with downloads.watch")
 
 
+def validate_gpu_driver(manifest, trust, folder, err):
+    """The rules of a GPU driver pack (kind "gpu-driver"): AdrenoTools archives downloaded as zip files."""
+    for field in ("engine", "systems", "settings", "sync", "capabilities",
+                  "feature", "interface", "interfaces", "quick_settings", "themes", "language"):
+        if manifest.get(field):
+            err(field, "a gpu-driver plugin has none")
+    if "kind.gpu-driver" not in manifest["needs"]:
+        err("needs", "must list kind.gpu-driver")
+    icon = manifest.get("icon")
+    if icon:
+        if not safe_relative(icon) or not icon.endswith(".png"):
+            err("icon", "must be a PNG of the package")
+        elif folder is not None and not (folder / icon).is_file():
+            err("icon", "there is no such file in the plugin folder")
+    components = manifest.get("components")
+    if not isinstance(components, list) or not components:
+        err("components", "a gpu-driver plugin needs at least one component")
+        return
+    for i, component in enumerate(components):
+        path = f"components[{i}]"
+        if component.get("type") != "gpu-driver":
+            err(f"{path}.type", "must be gpu-driver")
+        if len(f"plugin.{manifest['id']}.{component.get('id', '')}") > 128:
+            err(f"{path}.id", "combined driver id exceeds 128 characters")
+        for forbidden in ("cores", "ecp", "android", "executable", "delivery"):
+            if forbidden in component:
+                err(f"{path}.{forbidden}", "not valid for a gpu-driver component")
+        downloads = component.get("downloads")
+        if not isinstance(downloads, dict) or not downloads:
+            err(f"{path}.downloads", "missing")
+            continue
+        for platform, download in downloads.items():
+            where = f"{path}.downloads.{platform}"
+            if download.get("archive") != "none":
+                err(f"{where}.archive", "must be none for a gpu-driver zip download")
+            if "file" in download and trust != "developer":
+                err(f"{where}.file", "only allowed in the developer folder")
+
+
+

@@ -37,8 +37,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from plugin_addons import (EXECUTABLE_EXTENSIONS, EXECUTABLE_MAGICS, addon_folders,  # noqa: E402
                            build_catalogue, pack_addon, sha256_file, validate_addon)
 from plugin_kinds import (HOST_CAPABILITIES, SHARED_MARK, ignored_fields, safe_relative,  # noqa: E402
-                          shared_files, validate_feature, validate_interface,
-                          validate_translations)
+                          shared_files, validate_feature, validate_gpu_driver,
+                          validate_interface, validate_translations)
 from plugin_schema import check_schema, load_json, load_schema  # noqa: E402
 import plugin_manual  # noqa: E402
 import plugin_sign  # noqa: E402
@@ -102,12 +102,16 @@ def validate_manifest(manifest, repo, trust="third-party", namespace=None, folde
         validate_feature(manifest, trust, folder, err)
     elif "feature" in manifest:
         err("feature", "only for a plugin of kind feature")
+    if kind == "gpu-driver":
+        validate_gpu_driver(manifest, trust, folder, err)
     if kind == "interface":
         validate_interface(manifest, folder, err)
     else:
-        for field in ("icon", "interface", "interfaces", "quick_settings", "themes", "language"):
+        for field in ("interface", "interfaces", "quick_settings", "themes", "language"):
             if field in manifest:
                 err(field, "only for a plugin of kind interface")
+        if kind != "gpu-driver" and "icon" in manifest:
+            err("icon", "only for a plugin of kind interface or gpu-driver")
     if kind == "console" and not engine:
         err("engine", "missing")
     if kind != "console" and engine:
@@ -143,6 +147,8 @@ def validate_manifest(manifest, repo, trust="third-party", namespace=None, folde
             err(f"{path}.type", "only EmuDEN's own plugins have this type")
         if kind_of in fitting and fitting[kind_of] != engine:
             err(f"{path}.type", "does not fit the plugin's engine")
+        if kind_of == "gpu-driver" and kind != "gpu-driver":
+            err(f"{path}.type", "only for a plugin of kind gpu-driver")
         if "delivery" in component and kind_of != "engine":
             err(f"{path}.delivery", "only for an engine")
         if kind_of == "system-files" and not reserved:
@@ -332,7 +338,7 @@ def code_class(manifest, trusted=()):
     for component in manifest.get("components", []):
         if component["type"] == "engine-app" or (component["type"] == "engine" and component.get("downloads")):
             result = "cores"
-        if component["type"] == "libretro-core":
+        if component["type"] in ("libretro-core", "gpu-driver"):
             for download in component.get("downloads", {}).values():
                 if download.get("sha256") not in trusted:
                     result = "cores"
@@ -359,6 +365,11 @@ def usable_platforms(manifest):
                         (platform.startswith("android-") and "android" in c))
                        for c in components):
                 continue
+        elif manifest.get("kind") == "gpu-driver":
+            if not any(c.get("type") == "gpu-driver" and
+                       (platform in c.get("downloads", {}) or "any" in c.get("downloads", {}))
+                       for c in components):
+                continue
         out.append(platform)
     return out
 
@@ -369,7 +380,7 @@ def package_files(folder):
     kind = load_json(folder / "plugin.json").get("kind")
     feature = kind == "feature"
     allowed = (FEATURE_PACKAGE_FILES if feature else
-               INTERFACE_PACKAGE_FILES if kind == "interface" else PACKAGE_FILES)
+               INTERFACE_PACKAGE_FILES if kind in ("interface", "gpu-driver") else PACKAGE_FILES)
     files = []
     sources = dict(shared_files(folder)) if feature else {}
     for path in sorted(folder.rglob("*")):
@@ -387,7 +398,7 @@ def package_files(folder):
         if feature and name.endswith(".lua") and data.startswith(b"\x1bLua"):
             raise SystemExit(f"{folder.name}: {name} is compiled Lua; scripts are text")
         files.append((name, data))
-    most, room = (MAX_FEATURE_FILES, MAX_FEATURE_BYTES) if kind in ("feature", "interface") else \
+    most, room = (MAX_FEATURE_FILES, MAX_FEATURE_BYTES) if kind in ("feature", "interface", "gpu-driver") else \
         (MAX_PACKAGE_FILES, MAX_PACKAGE_BYTES)
     if len(files) > most or sum(len(d) for _, d in files) > room:
         raise SystemExit(f"{folder.name}: more than {most} files or {room >> 20} MiB")

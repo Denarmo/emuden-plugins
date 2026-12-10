@@ -1,0 +1,35 @@
+{
+  "manifest_version": 1,
+  "id": "emuden.gpu-turnip",
+  "name": "Mesa Turnip (Adreno)",
+  "version": "1.0.0",
+  "kind": "gpu-driver",
+  "publisher": "EmuDEN",
+  "license": "MIT",
+  "summary": "Open-source Mesa Turnip Vulkan driver (Mainline v32, A6xx/A7xx/A8xx Gen8) for Android standalone engines.",
+  "api": 1,
+  "needs": [
+    "kind.gpu-driver"
+  ],
+  "platforms": [
+    "android-arm64"
+  ],
+  "components": [
+    {
+      "id": "turnip-v32",
+      "type": "gpu-driver",
+      "name": "Mainline Turnip v32",
+      "version": "Vulkan 1.4.335",
+      "license": "MIT",
+      "homepage": "https://github.com/whitebelyash/AdrenoToolsDrivers",
+      "downloads": {
+        "android-arm64": {
+          "url": "https://github.com/Denarmo/emuden-plugins/releases/download/gpu-drivers-turnip-2026-12-16/mainline-turnip-V32.zip",
+          "sha256": "a40b086926916e3960c832fce3014c26ec946b956c46681a726d927e2700ad10",
+          "size": 2640415,
+          "archive": "none"
+        }
+      }
+    }
+  ]
+}

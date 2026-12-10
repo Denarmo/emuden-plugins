@@ -159,6 +159,47 @@ class Tool(unittest.TestCase):
         self.assertTrue(any("android" in p for p in problems(missing_android, "official")))
         self.assertNotIn("android-arm64", plugin_tool.usable_platforms(missing_android))
 
+    def test_gpu_driver_manifest(self):
+        manifest = {
+            "manifest_version": 1,
+            "id": "jdoe.turnip",
+            "name": "Mesa Turnip",
+            "version": "1.0.0",
+            "kind": "gpu-driver",
+            "publisher": "J. Doe",
+            "license": "MIT",
+            "api": 1,
+            "needs": ["kind.gpu-driver"],
+            "components": [{
+                "id": "turnip",
+                "type": "gpu-driver",
+                "name": "Mesa Turnip Gen8",
+                "downloads": {
+                    "android-arm64": {
+                        "url": "https://example.org/turnip.zip",
+                        "sha256": "a" * 64,
+                        "size": 12345,
+                        "archive": "none",
+                    }
+                },
+            }],
+        }
+        self.assertEqual(problems(manifest), [])
+        self.assertEqual(plugin_tool.code_class(manifest), "cores")
+        self.assertEqual(plugin_tool.usable_platforms(manifest), ["android-arm64"])
+
+        bad_archive = copy.deepcopy(manifest)
+        bad_archive["components"][0]["downloads"]["android-arm64"]["archive"] = "zip"
+        self.assertTrue(any("archive" in p for p in problems(bad_archive)))
+
+        missing_need = copy.deepcopy(manifest)
+        missing_need["needs"] = []
+        self.assertTrue(any("kind.gpu-driver" in p for p in problems(missing_need)))
+
+        with_feature = copy.deepcopy(manifest)
+        with_feature["feature"] = {"entry": "main.lua", "permissions": []}
+        self.assertTrue(any("feature" in p for p in problems(with_feature)))
+
 
 if __name__ == "__main__":
     unittest.main()

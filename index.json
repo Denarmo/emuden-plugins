@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 101,
-  "generated": "2026-12-10T21:36:38Z",
-  "expires": "2027-04-09T21:36:38Z",
+  "sequence": 102,
+  "generated": "2026-12-10T23:14:49Z",
+  "expires": "2027-04-09T23:14:49Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -622,6 +622,36 @@
         "windows-x86_64": 1855325,
         "linux-x86_64": 2174193,
         "android-arm64": 1738834
+      },
+      "download_hosts": [
+        "github.com"
+      ]
+    },
+    {
+      "id": "emuden.gpu-turnip",
+      "name": "Mesa Turnip (Adreno)",
+      "version": "1.0.0",
+      "kind": "gpu-driver",
+      "engine": "none",
+      "publisher": "EmuDEN",
+      "summary": "Open-source Mesa Turnip Vulkan driver (Mainline v32, A6xx/A7xx/A8xx Gen8) for Android standalone engines.",
+      "group": "",
+      "systems": [],
+      "api": 1,
+      "needs": [
+        "kind.gpu-driver"
+      ],
+      "platforms": [
+        "android-arm64"
+      ],
+      "code": "cores",
+      "package": {
+        "url": "packages/emuden.gpu-turnip-1.0.0.emuplugin",
+        "sha256": "3f263587f8db74fa05712eb0edc8c8ffebc1a83778a162ec28d4c0755c59226e",
+        "size": 625
+      },
+      "download_size": {
+        "android-arm64": 2640415
       },
       "download_hosts": [
         "github.com"
@@ -1775,7 +1805,7 @@
     {
       "id": "emuden.switch2",
       "name": "Nintendo Switch 2 and Switch",
-      "version": "1.2.8",
+      "version": "1.2.9",
       "kind": "console",
       "engine": "switch2",
       "publisher": "EmuDEN",
@@ -1817,14 +1847,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.switch2-1.2.8.emuplugin",
-        "sha256": "3624bee13fcaeff964b3a37a7c20cd3b17f9449af0499618142d7649c366979e",
-        "size": 1652
+        "url": "packages/emuden.switch2-1.2.9.emuplugin",
+        "sha256": "6e489da7e694e831734ef30d3715594cddf683575b10a16207b0a9d47d1d8b59",
+        "size": 1647
       },
       "download_size": {
         "windows-x86_64": 51858886,
         "linux-x86_64": 6307866,
-        "android-arm64": 15118359
+        "android-arm64": 5870761
       },
       "download_hosts": [
         "github.com"
@@ -2455,6 +2485,7 @@
     "341b2ed270bf93729349d73c73bb705d0c65045afa04b95562ce8f6be0ed7ddb",
     "35e442eea45753255870a63d9f7c4a10afd3a50910244247b104f597ada2c24d",
     "39f5a4aaa563c14fdb305fc458cdbab50bb7fd1f0df0ed64817c0b8a19a3da79",
+    "3a5cbe749e4aa032719775f1bcac3d52b9e5f0d212749ac7aeb283ac20916192",
     "3bf73a3ced9c9b0aeea232407aaeffed37c482022690be0c312b2b248d3c95d1",
     "3c7471a9d5f8e0bcb01dc54e93ead5d6ba3c4a50c083a07865d12fd7a1f31d3f",
     "3c854dfdae74e2bf0b2b70bc022ecfc8a4a761895e10e4b2f6fc5b38d096cc4d",
@@ -2494,7 +2525,6 @@
     "80001b75315b34f3eb5cdf3b6f7d99f300f47bc7c7a9418305e6565633ad8e67",
     "82b930cbe64e5ae057ccc9891cca2d395e4360f36394369f316a94d9c653c232",
     "847a246dc5e093a5c062a36e2dafbf5e7adda05ce0f65b644a7d40ae26975cc4",
-    "87091fd66a72c972254c9d8cdca4fb36023791833cab567c876bf1a4ddf1587e",
     "88c732afc53072b299978bd2d1b1f2f3dbe499b642b9d48eaa51ca205d3029ce",
     "8907ba28610703e9276703a9323ffc26fdde02ef33a287f512e5907bdb54daa0",
     "894ba10ad6a98bd43846ee3330b08bce6f34e8d4b78453943d35d256f47aa03f",
@@ -2520,6 +2550,7 @@
     "9ee95f5d9afcfab492057034073f70722f7a78d93029ed292f19a2a092d1860b",
     "a2c902154433e5740075167152fecf69f632e8128bc4a754993d7703dde80a15",
     "a2ca40394a721dfc7a7569678ec19d1db36a1a2631fda9f3749e86b8e35831e6",
+    "a40b086926916e3960c832fce3014c26ec946b956c46681a726d927e2700ad10",
     "a7720e2652c482847d5e040f29c1d495254f8ce24e3a8e49a88c2c8ab14786fb",
     "aabdd1309913bd3e86dc497fd451b0cf681a9d1264767876a6fa038f7a862c0d",
     "ac7d3e391f0962b54c0978c40c2ba4430ae585c1046ce51bc76acd9f702a6c4a",
