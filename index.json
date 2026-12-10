@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 96,
-  "generated": "2026-12-10T01:52:55Z",
-  "expires": "2027-04-09T01:52:55Z",
+  "sequence": 97,
+  "generated": "2026-12-10T02:37:34Z",
+  "expires": "2027-04-09T02:37:34Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -1775,7 +1775,7 @@
     {
       "id": "emuden.switch2",
       "name": "Nintendo Switch 2 and Switch",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "kind": "console",
       "engine": "switch2",
       "publisher": "EmuDEN",
@@ -1817,14 +1817,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.switch2-1.2.3.emuplugin",
-        "sha256": "f7ba86110be6a0b293df4fbf59369a8d1758ca2987b391407936cc66e0b3004b",
-        "size": 1650
+        "url": "packages/emuden.switch2-1.2.4.emuplugin",
+        "sha256": "c50e2c693091ae24cc480cfcab0a529ca3c8437305f41991349e424694a933c5",
+        "size": 1651
       },
       "download_size": {
         "windows-x86_64": 51830263,
         "linux-x86_64": 6307866,
-        "android-arm64": 14892239
+        "android-arm64": 14892671
       },
       "download_hosts": [
         "github.com"
@@ -2453,6 +2453,7 @@
     "2ed7c0f040fba91199318d39555785c651764607884591c5b299f4323d7ca41b",
     "32c0d3a19ce2f2cac5b10eb8a71b6e36d9ab243a68b3ebf288443862614bbc8a",
     "341b2ed270bf93729349d73c73bb705d0c65045afa04b95562ce8f6be0ed7ddb",
+    "3567b581e31798bfe6574acab3f1665c61d2120aaf849eea9856abfea5ae3d02",
     "35e442eea45753255870a63d9f7c4a10afd3a50910244247b104f597ada2c24d",
     "39f5a4aaa563c14fdb305fc458cdbab50bb7fd1f0df0ed64817c0b8a19a3da79",
     "3bf73a3ced9c9b0aeea232407aaeffed37c482022690be0c312b2b248d3c95d1",
@@ -2538,7 +2539,6 @@
     "c100aeb16529ebb155087764e240a2306df232d9d35d5c597af9c72c0f475361",
     "c50891805ca46d2da21acae042dd05fcad7168cba09a45c533455951a8857a8b",
     "c85f75d2b0e7eaf212b93717046c099c4e8ea53b69c4099ed0a267f8ebda29b4",
-    "cc6a90dbff9726b64908f118699ac22dd9c016d0829dbfb28daf0b9ddd80c951",
     "ce396dd57fc4d4183f64a2d5f352fc2e4aa8bcc829bc48e280a0601fa46c6b9d",
     "cf9ba013a2dc47ccef4448395025ade313277bcc6c30ea1d33064a25835dd1da",
     "cfbedaf01d73e2816dd9216a274fbf5d7e37b30ecbe3771f82d61e196ac33593",
