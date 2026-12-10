@@ -1442,10 +1442,10 @@
   "nx2:android-arm64": {
     "core": "nx2",
     "platform": "android-arm64",
-    "upstream": "https://github.com/Denarmo/DenNX/tree/816839ab46ba94bb82bf622d9e4b04e9f6359ae6 (DenNX, EmuDEN's Switch 1 and Switch 2 engine, Android app, built locally)",
+    "upstream": "https://github.com/Denarmo/DenNX/tree/312aba0431f27cff8b50367fed76f7d92181ab76 (DenNX, EmuDEN's Switch 1 and Switch 2 engine, Android app, built locally)",
     "license": "GPL-3.0-or-later",
     "fetched": "2026-12-10",
-    "sha256": "3567b581e31798bfe6574acab3f1665c61d2120aaf849eea9856abfea5ae3d02",
-    "size": 14892671
+    "sha256": "979ebd5e26b24378d22c85bb6bd028794e304459d2ad78df483f41d4fce5694e",
+    "size": 14892767
   }
 }
