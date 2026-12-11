@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 103,
-  "generated": "2026-12-11T02:43:43Z",
-  "expires": "2027-04-10T02:43:43Z",
+  "sequence": 104,
+  "generated": "2026-12-11T03:18:56Z",
+  "expires": "2027-04-10T03:18:56Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -1805,7 +1805,7 @@
     {
       "id": "emuden.switch2",
       "name": "Nintendo Switch 2 and Switch",
-      "version": "1.2.10",
+      "version": "1.2.11",
       "kind": "console",
       "engine": "switch2",
       "publisher": "EmuDEN",
@@ -1847,14 +1847,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.switch2-1.2.10.emuplugin",
-        "sha256": "9a25ba6c24b008816b76fd2e664bf3c1b118fce824d7bb98744f464b3d4fa22f",
+        "url": "packages/emuden.switch2-1.2.11.emuplugin",
+        "sha256": "89f54e677cb4dd267a713408cee4dbc72b185a476dd824a38d25f0bca86ac2af",
         "size": 1652
       },
       "download_size": {
         "windows-x86_64": 51858886,
         "linux-x86_64": 6307866,
-        "android-arm64": 7114716
+        "android-arm64": 9759326
       },
       "download_hosts": [
         "github.com"
@@ -2498,6 +2498,7 @@
     "44fe752a3a8bd10c04c8c0da86ea5cd8ab2ee448d6f3b6ce3ebbc98ebbf42d89",
     "4533c718ecf90f0d4c74bada4378e27d596b2ee839182b23f02643433a686e2c",
     "457aa28912e2449a3346d1c122d1ffcd9e1f6f4f2a841c21a871f266274f239a",
+    "46d859088a2b9344ca9ea569c6ba9dbe764f5924a310136ca9e982641ec213be",
     "4b248b2ab21d1a8f68edaf446d8e01b8e30611947fdd70eff0b573fc17e138ac",
     "4e9a525813ba9dbd8c29bb38ddff70369cd7a184c559af51417f16cdcbd9fa2a",
     "55367ec5b67a9af10759cfec49ebccb75e0930549e8f2901b3541b18a9a34d26",
@@ -2543,7 +2544,6 @@
     "985e60793f2650684d4f314c34ae73edd6fffba32a9b50cd51d2940cdc1ffbbc",
     "998e611dd1481daeae794503fc843d8089e44d24014fc442042a765c4660e1f6",
     "99ce599a905d473325bfededd8f2e754d238d91f96884249f8f0071b2fea8fa0",
-    "9a6c26a9c79d75df751d1fdfe4899651b31e2b194bcba65f7240eb210a457d44",
     "9b96a38fd5bbc40526829ce6b7ffa3b36533f9b64df2550c19ba8681339cf744",
     "9e3be34a6fd8ab5081ad33ed9b4a3cdb393025204246f98a1157bb43abe3e2a1",
     "9edd17472aae26d81c71acd2a664a7ee0dd833a02645c70ac953adedc9f01ea2",
