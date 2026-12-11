@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 102,
-  "generated": "2026-12-10T23:14:49Z",
-  "expires": "2027-04-09T23:14:49Z",
+  "sequence": 103,
+  "generated": "2026-12-11T02:43:43Z",
+  "expires": "2027-04-10T02:43:43Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -1805,7 +1805,7 @@
     {
       "id": "emuden.switch2",
       "name": "Nintendo Switch 2 and Switch",
-      "version": "1.2.9",
+      "version": "1.2.10",
       "kind": "console",
       "engine": "switch2",
       "publisher": "EmuDEN",
@@ -1847,14 +1847,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.switch2-1.2.9.emuplugin",
-        "sha256": "6e489da7e694e831734ef30d3715594cddf683575b10a16207b0a9d47d1d8b59",
-        "size": 1647
+        "url": "packages/emuden.switch2-1.2.10.emuplugin",
+        "sha256": "9a25ba6c24b008816b76fd2e664bf3c1b118fce824d7bb98744f464b3d4fa22f",
+        "size": 1652
       },
       "download_size": {
         "windows-x86_64": 51858886,
         "linux-x86_64": 6307866,
-        "android-arm64": 5870761
+        "android-arm64": 7114716
       },
       "download_hosts": [
         "github.com"
@@ -2485,7 +2485,6 @@
     "341b2ed270bf93729349d73c73bb705d0c65045afa04b95562ce8f6be0ed7ddb",
     "35e442eea45753255870a63d9f7c4a10afd3a50910244247b104f597ada2c24d",
     "39f5a4aaa563c14fdb305fc458cdbab50bb7fd1f0df0ed64817c0b8a19a3da79",
-    "3a5cbe749e4aa032719775f1bcac3d52b9e5f0d212749ac7aeb283ac20916192",
     "3bf73a3ced9c9b0aeea232407aaeffed37c482022690be0c312b2b248d3c95d1",
     "3c7471a9d5f8e0bcb01dc54e93ead5d6ba3c4a50c083a07865d12fd7a1f31d3f",
     "3c854dfdae74e2bf0b2b70bc022ecfc8a4a761895e10e4b2f6fc5b38d096cc4d",
@@ -2544,6 +2543,7 @@
     "985e60793f2650684d4f314c34ae73edd6fffba32a9b50cd51d2940cdc1ffbbc",
     "998e611dd1481daeae794503fc843d8089e44d24014fc442042a765c4660e1f6",
     "99ce599a905d473325bfededd8f2e754d238d91f96884249f8f0071b2fea8fa0",
+    "9a6c26a9c79d75df751d1fdfe4899651b31e2b194bcba65f7240eb210a457d44",
     "9b96a38fd5bbc40526829ce6b7ffa3b36533f9b64df2550c19ba8681339cf744",
     "9e3be34a6fd8ab5081ad33ed9b4a3cdb393025204246f98a1157bb43abe3e2a1",
     "9edd17472aae26d81c71acd2a664a7ee0dd833a02645c70ac953adedc9f01ea2",
