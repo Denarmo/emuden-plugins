@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "emuden.shelf",
   "name": "Shelf",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "kind": "interface",
   "publisher": "EmuDEN",
   "license": "GPL-3.0-or-later",
@@ -264,8 +264,20 @@
           "disc": true
         }
       },
+      "switch": {
+        "color": "#d43a3a",
+        "label": "Switch",
+        "object": {
+          "shape": "card",
+          "style": "switch",
+          "shell": "#32343a",
+          "box": true,
+          "box_aspect": 0.61
+        }
+      },
       "switch2": {
         "color": "#d43a3a",
+        "label": "Switch 2",
         "object": {
           "shape": "card",
           "style": "switch",

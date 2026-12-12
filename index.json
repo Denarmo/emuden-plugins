@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 107,
-  "generated": "2026-12-11T18:12:17Z",
-  "expires": "2027-04-10T18:12:17Z",
+  "sequence": 108,
+  "generated": "2026-12-12T00:00:06Z",
+  "expires": "2027-04-11T00:00:06Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -1606,7 +1606,7 @@
     {
       "id": "emuden.shelf",
       "name": "Shelf",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "kind": "interface",
       "engine": "none",
       "publisher": "EmuDEN",
@@ -1627,9 +1627,9 @@
       ],
       "code": "none",
       "package": {
-        "url": "packages/emuden.shelf-1.9.0.emuplugin",
-        "sha256": "c734dde42c6df6b8e4b4d76c61237c0027dac8c0d4a8a74e7615ed34e488231a",
-        "size": 7052
+        "url": "packages/emuden.shelf-1.10.0.emuplugin",
+        "sha256": "c4e56482f360b4d83a57d63eab681f96affdf4195b06d8f8e6742e8f49c239b3",
+        "size": 7268
       },
       "download_size": {
         "windows-x86_64": 0,
