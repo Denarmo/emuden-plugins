@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "emuden.gba",
   "name": "Game Boy Advance",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "kind": "console",
   "engine": "libretro",
   "publisher": "EmuDEN",
@@ -621,19 +621,13 @@
     },
     {
       "id": "fulldex",
-      "type": "engine-app",
+      "type": "libretro-core",
       "name": "Pokémon FullDex",
       "license": "GPL-3.0-or-later",
-      "homepage": "https://github.com/mamesj/fulldex",
+      "gpu": "none",
       "version": "1.9.2",
-      "ecp": {
-        "id": "io.github.mamesj.pokemonds",
-        "level": 0
-      },
-      "args": [
-        "--rom",
-        "{content}"
-      ],
+      "options_name": "Pokemon FullDex",
+      "homepage": "https://github.com/Denarmo/fulldex",
       "games": {
         "offset": 172,
         "length": 4,
@@ -669,23 +663,20 @@
           "PUVV"
         ]
       },
-      "executable": {
-        "windows-x86_64": "pokemon-ds-wide/Pokemon Fulldex.exe",
-        "linux-x86_64": "pokemon-ds-wide-pc-linux-x86_64.AppImage"
-      },
       "downloads": {
         "windows-x86_64": {
-          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-pc-windows-x86_64.zip",
-          "sha256": "229613eb8789a5acfd43ce5a7885f3267b174c68b2ad7cf44881e2b488e8f600",
-          "size": 103566361,
+          "url": "https://github.com/Denarmo/emuden-plugins/releases/download/cores-fulldex-1.9.2/fulldex-windows-x86_64-1.9.2.zip",
+          "sha256": "dca215f73ca0d51aa3190ae7a4d1ba1408ea0c944130fbe928b3f872bc5a5a0c",
+          "size": 10018455,
           "archive": "zip",
-          "entry": "pokemon-ds-wide/"
+          "entry": "fulldex_libretro.dll"
         },
-        "linux-x86_64": {
-          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-pc-linux-x86_64.AppImage",
-          "sha256": "f6a89046c25eb552863c2b84aaa8010a5584b546234c14dddfe3cfea1182566b",
-          "size": 110291448,
-          "archive": "none"
+        "android-arm64": {
+          "url": "https://github.com/Denarmo/emuden-plugins/releases/download/cores-fulldex-1.9.2/fulldex-android-arm64-1.9.2.zip",
+          "sha256": "deade2ca668bac4a0151bffc73e55686b008259d500924921cca46d3fb73fccf",
+          "size": 9460063,
+          "archive": "zip",
+          "entry": "fulldex_libretro_android.so"
         }
       }
     }

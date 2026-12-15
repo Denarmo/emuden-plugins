@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "emuden.n3ds",
   "name": "Nintendo 3DS",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "kind": "console",
   "engine": "libretro",
   "publisher": "EmuDEN",
@@ -82,8 +82,7 @@
         "rcheevos_console": 62
       },
       "cores": [
-        "azahar",
-        "fulldex"
+        "azahar"
       ],
       "default_core": "azahar"
     }
@@ -148,54 +147,6 @@
             "describe": "3DS 1x"
           }
         ]
-      }
-    },
-    {
-      "id": "fulldex",
-      "type": "engine-app",
-      "name": "Pokémon FullDex",
-      "license": "GPL-3.0-or-later",
-      "homepage": "https://github.com/mamesj/fulldex",
-      "version": "1.9.2",
-      "ecp": {
-        "id": "io.github.mamesj.pokemonds",
-        "level": 0
-      },
-      "args": [
-        "--rom",
-        "{content}"
-      ],
-      "games": {
-        "offset": 264,
-        "length": 8,
-        "encoding": "hex",
-        "codes": [
-          "00501B0000000400",
-          "00511B0000000400",
-          "005D050000000400",
-          "005E050000000400",
-          "00C4110000000400",
-          "00C5110000000400"
-        ]
-      },
-      "executable": {
-        "windows-x86_64": "pokemon-ds-wide/Pokemon Fulldex.exe",
-        "linux-x86_64": "pokemon-ds-wide-pc-linux-x86_64.AppImage"
-      },
-      "downloads": {
-        "windows-x86_64": {
-          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-pc-windows-x86_64.zip",
-          "sha256": "229613eb8789a5acfd43ce5a7885f3267b174c68b2ad7cf44881e2b488e8f600",
-          "size": 103566361,
-          "archive": "zip",
-          "entry": "pokemon-ds-wide/"
-        },
-        "linux-x86_64": {
-          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-pc-linux-x86_64.AppImage",
-          "sha256": "f6a89046c25eb552863c2b84aaa8010a5584b546234c14dddfe3cfea1182566b",
-          "size": 110291448,
-          "archive": "none"
-        }
       }
     }
   ],

@@ -23,6 +23,7 @@ https://docs.libretro.com/.
 | fbneo | LicenseRef-FBNeo-NonCommercial | Windows, Linux, Android |
 | fceumm | GPL-2.0-only | Windows, Linux, Android |
 | flycast | GPL-2.0-only | Windows, Linux, Android |
+| fulldex | GPL-3.0-or-later | Windows, Android |
 | gbads | GPL-3.0-only | Windows, Linux, Android |
 | gpsp | GPL-2.0-or-later | Windows, Linux, Android |
 | gambatte | GPL-2.0-only | Windows, Linux, Android |
@@ -123,13 +124,15 @@ MPL-2.0), not from the buildbot, in release `cores-gbads-1.9.2` (earlier 1.5.2 i
 the GBA core EmuDEN picks for the games it has a second-screen profile for (347 ROM header codes in the GBA plugin's
 `games` list); every other GBA game keeps mGBA.
 
-Pokémon FullDex (`fulldex`, v1.9.2) is an optional standalone `engine-app` core from https://github.com/mamesj/fulldex
-(GPL-3.0-or-later), pinned directly to the unmodified upstream v1.9.2 release assets by SHA-256 (Windows zip, Linux
-AppImage, and Android APK with its signing certificate). It speaks no ECP (level 0): on Windows and Linux EmuDEN
-launches it with `--rom {content}` for compatible Pokémon titles across Nintendo DS, Game Boy Advance, Nintendo 3DS,
-Game Boy and Game Boy Color (matched by ROM header in each console plugin's `games` list); on Android EmuDEN opens
-compatible `.nds` games in `io.github.mamesj.pokemonds` via `ACTION_VIEW` (FullDex's Android importer currently accepts
-Nintendo DS ROMs only).
+Pokémon FullDex (`fulldex`, v1.9.2) is a unified Nintendo DS and Game Boy Advance libretro core built from
+https://github.com/Denarmo/fulldex (branch `emuden`, commit `d430263`, a fork of mamesj/fulldex v1.9.2,
+GPL-3.0-or-later) in release `cores-fulldex-1.9.2` (with unstripped Android symbols). It runs BIOS-free (via
+melonDS FreeBIOS for DS and patched mGBA with embedded widescreen patches for GBA), exposes all FullDex
+settings through EmuDEN's Engine Settings, Game Settings and Pause > Options (`library_name`: `Pokemon FullDex`),
+renders its in-game FullDex Nav and Companion overlays in EmuDEN's active theme, and automatically switches
+between 1-screen widescreen output and 2-screen stacked views (`RETRO_ENVIRONMENT_SET_VIDEO_VIEWS`) when a
+second display is available. EmuDEN prompts to switch to FullDex or GBA DS on supported Pokémon ROMs (matched
+by ROM header in the DS and GBA plugins' `games` lists).
 
 DenNX (`nx2`, plugin `emuden.switch2`, GPL-3.0-or-later), the Switch 1 and Switch 2 engine, is EmuDEN's own, built from
 https://github.com/Denarmo/DenNX for Windows and Linux (x86_64) and packed by its `tools/package.py`

@@ -1447,5 +1447,23 @@
     "fetched": "2026-12-10",
     "sha256": "87091fd66a72c972254c9d8cdca4fb36023791833cab567c876bf1a4ddf1587e",
     "size": 15118359
+  },
+  "fulldex:windows-x86_64": {
+    "core": "fulldex",
+    "platform": "windows-x86_64",
+    "upstream": "https://github.com/Denarmo/fulldex/tree/d430263",
+    "license": "GPL-3.0-or-later",
+    "fetched": "2026-12-15",
+    "sha256": "dca215f73ca0d51aa3190ae7a4d1ba1408ea0c944130fbe928b3f872bc5a5a0c",
+    "size": 10018455
+  },
+  "fulldex:android-arm64": {
+    "core": "fulldex",
+    "platform": "android-arm64",
+    "upstream": "https://github.com/Denarmo/fulldex/tree/d430263",
+    "license": "GPL-3.0-or-later",
+    "fetched": "2026-12-15",
+    "sha256": "deade2ca668bac4a0151bffc73e55686b008259d500924921cca46d3fb73fccf",
+    "size": 9460063
   }
 }
