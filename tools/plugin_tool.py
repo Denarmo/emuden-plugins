@@ -242,6 +242,16 @@ def validate_manifest(manifest, repo, trust="third-party", namespace=None, folde
                         "an engine is a whole zip or a folder inside it, as \"Name/\"")
         elif "ecp" in component or "android" in component or "executable" in component:
             err(path, "ecp, android and executable are only for an engine app or an engine")
+        if "args" in component and kind_of != "engine-app":
+            err(f"{path}.args", "only for an engine app")
+        games = component.get("games")
+        if games is not None:
+            encoding = games.get("encoding", "ascii")
+            expected = games["length"] * (2 if encoding == "hex" else 1)
+            for k, code in enumerate(games["codes"]):
+                if len(code) != expected or (encoding == "hex" and not re.fullmatch(r"[0-9A-Fa-f]+", code)):
+                    err(f"{path}.games.codes[{k}]",
+                        f"must be {expected} {'hex characters' if encoding == 'hex' else 'characters'}")
     system_ids = []
     for i, system in enumerate(manifest.get("systems", [])):
         path = f"systems[{i}]"

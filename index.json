@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 108,
-  "generated": "2026-12-12T00:00:06Z",
-  "expires": "2027-04-11T00:00:06Z",
+  "sequence": 109,
+  "generated": "2026-12-15T08:00:56Z",
+  "expires": "2027-04-14T08:00:56Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -413,7 +413,7 @@
     {
       "id": "emuden.gb",
       "name": "Game Boy",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "kind": "console",
       "engine": "libretro",
       "publisher": "EmuDEN",
@@ -440,13 +440,13 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.gb-1.1.2.emuplugin",
-        "sha256": "24289b31030e37dc815a318193361b6497957ae353f46ac6f67e65d2a6bf6920",
-        "size": 2335
+        "url": "packages/emuden.gb-1.2.0.emuplugin",
+        "sha256": "2b7370abea49625cc9b54c60d86d369e19045ede1b64239ee369c4b1aa06442e",
+        "size": 2756
       },
       "download_size": {
-        "windows-x86_64": 1266861,
-        "linux-x86_64": 1220333,
+        "windows-x86_64": 104833222,
+        "linux-x86_64": 111511781,
         "android-arm64": 1062204
       },
       "download_hosts": [
@@ -456,7 +456,7 @@
     {
       "id": "emuden.gba",
       "name": "Game Boy Advance",
-      "version": "1.2.2",
+      "version": "1.3.0",
       "kind": "console",
       "engine": "libretro",
       "publisher": "EmuDEN",
@@ -483,14 +483,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.gba-1.2.2.emuplugin",
-        "sha256": "c668f360f3252eaf3650b21aaca788ba1e1493a643d25928c04ca17bbe8691de",
-        "size": 2872
+        "url": "packages/emuden.gba-1.3.0.emuplugin",
+        "sha256": "cf069429ddb7581c6095f12dd8837d1e78a03e4bcd9ad5e59c83332231d7f4d9",
+        "size": 3894
       },
       "download_size": {
-        "windows-x86_64": 1783085,
-        "linux-x86_64": 1707382,
-        "android-arm64": 1506143
+        "windows-x86_64": 105829883,
+        "linux-x86_64": 112446447,
+        "android-arm64": 2011649
       },
       "download_hosts": [
         "github.com"
@@ -499,7 +499,7 @@
     {
       "id": "emuden.gbc",
       "name": "Game Boy Color",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "kind": "console",
       "engine": "libretro",
       "publisher": "EmuDEN",
@@ -526,13 +526,13 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.gbc-1.1.2.emuplugin",
-        "sha256": "cebd97ec39b6f84b87e229860a2a89f77d143447e6332673dc69a5fa57058a7d",
-        "size": 2341
+        "url": "packages/emuden.gbc-1.2.0.emuplugin",
+        "sha256": "25f1431146997a7052db6e38f784b6118b9c5c63fa4e5e755d3c6ea2dc4e9827",
+        "size": 2740
       },
       "download_size": {
-        "windows-x86_64": 1266861,
-        "linux-x86_64": 1220333,
+        "windows-x86_64": 104833222,
+        "linux-x86_64": 111511781,
         "android-arm64": 1062204
       },
       "download_hosts": [
@@ -868,7 +868,7 @@
     {
       "id": "emuden.n3ds",
       "name": "Nintendo 3DS",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "kind": "console",
       "engine": "libretro",
       "publisher": "EmuDEN",
@@ -897,13 +897,13 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.n3ds-1.0.2.emuplugin",
-        "sha256": "661db9fdac2edb038481156e18253ca48904c0d642815d8ce44ca5ec0982cab0",
-        "size": 1522
+        "url": "packages/emuden.n3ds-1.1.0.emuplugin",
+        "sha256": "98c37cc835ce9e9988b158e4ddf961c0935b0a8499ae1633aca9ec2db599e1f2",
+        "size": 1927
       },
       "download_size": {
-        "windows-x86_64": 8377135,
-        "linux-x86_64": 15396517,
+        "windows-x86_64": 111943496,
+        "linux-x86_64": 125687965,
         "android-arm64": 11974835
       },
       "download_hosts": [
@@ -956,7 +956,7 @@
     {
       "id": "emuden.nds",
       "name": "Nintendo DS",
-      "version": "1.0.6",
+      "version": "1.1.0",
       "kind": "console",
       "engine": "libretro",
       "publisher": "EmuDEN",
@@ -985,14 +985,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.nds-1.0.6.emuplugin",
-        "sha256": "74d331e7247dad6309389150caa90d7215a96de758c929846418e8c5d98e8e83",
-        "size": 2343
+        "url": "packages/emuden.nds-1.1.0.emuplugin",
+        "sha256": "79290d1cbf614c28167251e0c2487c9ae2e0c489338a88fe02bc745fdafced3c",
+        "size": 3030
       },
       "download_size": {
-        "windows-x86_64": 5195771,
-        "linux-x86_64": 4306414,
-        "android-arm64": 3541863
+        "windows-x86_64": 108762132,
+        "linux-x86_64": 114597862,
+        "android-arm64": 121441255
       },
       "download_hosts": [
         "github.com"
@@ -2476,11 +2476,11 @@
     "1ee1f6e48ff7679c46cc6af81dedfda33cd67734e392c520fbfa2a73f1a997ec",
     "1f8f93e86ec454924e2b4a3bf9dc6c93a1825713299bea3cb878c13ec0ffc153",
     "20a12d603e6b8cf9b6859bd6a703dad6e98e26c17d86da7972a08efd539c71fb",
+    "229613eb8789a5acfd43ce5a7885f3267b174c68b2ad7cf44881e2b488e8f600",
     "249eeea9e75e63461a631583ed55eca4b9e60ae4f2720bbf044a8e0ddffbb8be",
     "27b9538c5a2fed29a204cc20ff3af7118fbc5cd2d1ae9a23d8481613939f2a1d",
     "289c769c92ae4e26884cb430e43e92926a18e54301949aee8bc98dc97dd9ddc8",
     "2d0df9d29d8f7302b9e9cca9ab49715df38cd8ef8149f396d6915f55acb736d9",
-    "2ed7c0f040fba91199318d39555785c651764607884591c5b299f4323d7ca41b",
     "32c0d3a19ce2f2cac5b10eb8a71b6e36d9ab243a68b3ebf288443862614bbc8a",
     "341b2ed270bf93729349d73c73bb705d0c65045afa04b95562ce8f6be0ed7ddb",
     "35e442eea45753255870a63d9f7c4a10afd3a50910244247b104f597ada2c24d",
@@ -2515,7 +2515,6 @@
     "6af96421ebc98b70643ea88ddb20ca526323853c21135f05f9e21be89cc6a725",
     "6ebb1c0544799c09f76b7db667dbc1a0cdc8a23118c04f5d5742b6a04ad89e60",
     "6ed17b551c2664cb7ade8f5d5998c0407dd0bc5b76cb51904423ec35a5700974",
-    "7510a867a7faa4fb2a333fc030bde89cf528381b85874284edecc4bd96f45bd4",
     "7817778b931434445e12398e4175cb3e91788b6b8a3998a89f7bf66887cadad2",
     "783ab9147b332f2e2252375575f386b748850f13a7dbfe47e3571e0043b1b9f9",
     "7b3e779d05fcff3959c997488f7e50f956f05d0d591cfb9cc67b9e62fadec86e",
@@ -2529,8 +2528,8 @@
     "8907ba28610703e9276703a9323ffc26fdde02ef33a287f512e5907bdb54daa0",
     "894ba10ad6a98bd43846ee3330b08bce6f34e8d4b78453943d35d256f47aa03f",
     "89821a79f422fcc87062511db141228ba91e18f4bc06bb8ccb40490f8386b370",
-    "8c40f0e1e1e024968e449e8597587e73f8336d4f222027e61d142aa4ce3762c1",
     "8d93599820d6d483256dc9aa93c8841e4f3180c323c5100a583d9f0f96fd4dbe",
+    "910b77071bccb5631f2c3e992e49f81609099a91e90537450ea49a4b7b36cad1",
     "917d92b74b3d002854267320bfdff88c744f90197302fac5bf11a4300a3b64a2",
     "9207f7bb9c9462421e2d9cc8bf7e5a2269de39bce90f5784ddb1475bce625a50",
     "9294d6361f9d8680c16cdcd8c00a8056369845327b39b7da0d7b26481715279a",
@@ -2552,6 +2551,7 @@
     "a2ca40394a721dfc7a7569678ec19d1db36a1a2631fda9f3749e86b8e35831e6",
     "a40b086926916e3960c832fce3014c26ec946b956c46681a726d927e2700ad10",
     "a7720e2652c482847d5e040f29c1d495254f8ce24e3a8e49a88c2c8ab14786fb",
+    "a9e0560a746267af92841e4be105ac03c7f7cbf993cfeb217b617a8a30418ae7",
     "aabdd1309913bd3e86dc497fd451b0cf681a9d1264767876a6fa038f7a862c0d",
     "ac7d3e391f0962b54c0978c40c2ba4430ae585c1046ce51bc76acd9f702a6c4a",
     "af1e87811f4298ceca72eb1ac00f9ab8996dd17afd25ee3270b6f44a91dbf962",
@@ -2568,6 +2568,7 @@
     "bf2075fa46a526e889999acc438ac85123ab62731d4aaeb787b0446d2fcfbd0d",
     "c02b734757c69fa58f6b68b3a9bb03e83307d2469dde5536f431ee492d302c63",
     "c100aeb16529ebb155087764e240a2306df232d9d35d5c597af9c72c0f475361",
+    "c15b58e5974b6d91d284bffdd04167976192687df3212da04e2014e6e212ca19",
     "c50891805ca46d2da21acae042dd05fcad7168cba09a45c533455951a8857a8b",
     "c85f75d2b0e7eaf212b93717046c099c4e8ea53b69c4099ed0a267f8ebda29b4",
     "ce396dd57fc4d4183f64a2d5f352fc2e4aa8bcc829bc48e280a0601fa46c6b9d",
@@ -2580,6 +2581,7 @@
     "d2a6bdc66eb4d9d94a7c1fdfa131c1855d0e14048405590a9525cf33b07ece8f",
     "d6620e03da13317513f62e09d04489d2f48e1216402eaed805ccce68d63c05de",
     "d762da9f1bdc4d246ee322dec5776d10c9ddf2380180189b1df011c8968b3de4",
+    "d78af156b9eb0b4d9b51a677a0b7949d4f3795b0561440ee5ad07c07ea86b2b1",
     "d7b1d3e29e2053ef458b94e280f26ceb016db5beb05881227411056f5d25a3fa",
     "dc367dd9bd7cd639266f90a1a32b5b3d8b42e465ad537274b398e59eb354754e",
     "dd102732b00ea119a15a7ea1ab859a9e56d7e8d858a6050e1804b146368dc1cc",
@@ -2595,6 +2597,7 @@
     "ef8fe0ac80d5cc9d95d480cb5ab3456be80e72f185ff9b3b865cd8abea9717b7",
     "f34b9020d2f2f6d2a82d3a0c27a1327d44a19ae9325fcb837151f0095231b1a9",
     "f3eb67982046ccc51cd3af044ea4764406c0a11572038ea6d8b26ad776a36918",
+    "f6a89046c25eb552863c2b84aaa8010a5584b546234c14dddfe3cfea1182566b",
     "fa5972c111bee5b129dfbad347c1ee09c95a6e381057c9f5f0158e2282dea6e5",
     "ffe1b42c1b4d49b952585c98be42d718de8d410d0e370642c159cc1d3d7f7ea5"
   ],

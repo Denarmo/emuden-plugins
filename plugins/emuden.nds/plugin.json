@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "emuden.nds",
   "name": "Nintendo DS",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "kind": "console",
   "engine": "libretro",
   "publisher": "EmuDEN",
@@ -93,6 +93,7 @@
       },
       "cores": [
         "melonds",
+        "fulldex",
         "melondsds",
         "desmume"
       ],
@@ -235,6 +236,116 @@
       "option_hints": {
         "desmume_screens_layout": "top/bottom",
         "desmume_screens_gap": "0"
+      }
+    },
+    {
+      "id": "fulldex",
+      "type": "engine-app",
+      "name": "Pokémon FullDex",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/mamesj/fulldex",
+      "version": "1.9.2",
+      "ecp": {
+        "id": "io.github.mamesj.pokemonds",
+        "level": 0
+      },
+      "args": [
+        "--rom",
+        "{content}"
+      ],
+      "games": {
+        "offset": 12,
+        "length": 4,
+        "codes": [
+          "ADAD",
+          "ADAE",
+          "ADAI",
+          "ADAS",
+          "APAD",
+          "APAE",
+          "APAF",
+          "APAK",
+          "APAS",
+          "CPUD",
+          "CPUE",
+          "CPUF",
+          "CPUI",
+          "CPUJ",
+          "CPUK",
+          "CPUS",
+          "IPGD",
+          "IPGE",
+          "IPGF",
+          "IPGI",
+          "IPGJ",
+          "IPGK",
+          "IPGS",
+          "IPKD",
+          "IPKE",
+          "IPKF",
+          "IPKI",
+          "IPKJ",
+          "IPKK",
+          "IPKS",
+          "IRAD",
+          "IRAF",
+          "IRAI",
+          "IRAJ",
+          "IRAK",
+          "IRAO",
+          "IRAS",
+          "IRBD",
+          "IRBF",
+          "IRBI",
+          "IRBJ",
+          "IRBK",
+          "IRBO",
+          "IRBS",
+          "IRDD",
+          "IRDF",
+          "IRDI",
+          "IRDJ",
+          "IRDK",
+          "IRDO",
+          "IRDS",
+          "IRED",
+          "IREF",
+          "IREI",
+          "IREJ",
+          "IREK",
+          "IREO",
+          "IRES"
+        ]
+      },
+      "executable": {
+        "windows-x86_64": "pokemon-ds-wide/Pokemon Fulldex.exe",
+        "linux-x86_64": "pokemon-ds-wide-pc-linux-x86_64.AppImage"
+      },
+      "downloads": {
+        "windows-x86_64": {
+          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-pc-windows-x86_64.zip",
+          "sha256": "229613eb8789a5acfd43ce5a7885f3267b174c68b2ad7cf44881e2b488e8f600",
+          "size": 103566361,
+          "archive": "zip",
+          "entry": "pokemon-ds-wide/"
+        },
+        "linux-x86_64": {
+          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-pc-linux-x86_64.AppImage",
+          "sha256": "f6a89046c25eb552863c2b84aaa8010a5584b546234c14dddfe3cfea1182566b",
+          "size": 110291448,
+          "archive": "none"
+        }
+      },
+      "android": {
+        "package": "io.github.mamesj.pokemonds",
+        "cert_sha256": "e058953823e7c74ff226999f9146cffff2dbf7206838836b6d0f68f8b66181cf",
+        "min_version_code": 10902,
+        "apk": {
+          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-android.apk",
+          "sha256": "a9e0560a746267af92841e4be105ac03c7f7cbf993cfeb217b617a8a30418ae7",
+          "size": 117899392,
+          "archive": "none"
+        }
       }
     }
   ],

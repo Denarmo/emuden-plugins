@@ -80,13 +80,15 @@ marks a core that draws with OpenGL; playing together is off for such cores.
 }
 ```
 
-- `ecp` is the engine's descriptor: its stable `id`, the protocol `level` (1 or 2), the
+- `ecp` is the engine's descriptor: its stable `id`, the protocol `level` (0, 1 or 2), the
   `capabilities` it has and what the player sets up inside it (`needs`: `bios`, `keys`,
-  `firmware`). It is shown before the engine runs; at run time the engine's hello decides.
+  `firmware`). Level 0 is a standalone app handed the game file directly without ECP. At levels 1
+  and 2 it is shown before the engine runs and at run time the engine's hello decides.
 - **Desktop:** `downloads` as for a libretro core, and `executable`, the program inside them per
   platform. A zip `entry` ending in `/` is a folder unpacked whole. EmuDEN unpacks it into its
-  own engines folder, records the executable's SHA-256 and checks it before each start; it runs
-  the program as `<executable> --ecp stdio`.
+  own engines folder, records the executable's SHA-256 and checks it before each start; levels 1
+  and 2 run the program as `<executable> --ecp stdio`, while level 0 passes `args` (with
+  `{content}` replaced by the game's file path).
 - **Android:** `package` and `cert_sha256` (the SHA-256 of the signing certificate) are required,
   then `apk` (a pinned file EmuDEN hands to the system installer; the player confirms) or `store`
   (`https://` or `market://`), or both. An installed package is used only when its certificate is

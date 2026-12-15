@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "emuden.gbc",
   "name": "Game Boy Color",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "kind": "console",
   "engine": "libretro",
   "publisher": "EmuDEN",
@@ -89,6 +89,7 @@
       },
       "cores": [
         "mgba",
+        "fulldex",
         "gambatte",
         "sameboy",
         "tgbdual"
@@ -240,6 +241,55 @@
             "tgbdual_single_screen_mp": "player 2 only",
             "tgbdual_audio_output": "Game Boy #2"
           }
+        }
+      }
+    },
+    {
+      "id": "fulldex",
+      "type": "engine-app",
+      "name": "Pokémon FullDex",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/mamesj/fulldex",
+      "version": "1.9.2",
+      "ecp": {
+        "id": "io.github.mamesj.pokemonds",
+        "level": 0
+      },
+      "args": [
+        "--rom",
+        "{content}"
+      ],
+      "games": {
+        "offset": 308,
+        "length": 10,
+        "codes": [
+          "PM_CRYSTAL",
+          "POKEMON AM",
+          "POKEMON GE",
+          "POKEMON GI",
+          "POKEMON JA",
+          "POKEMON YE",
+          "POKEMON_GL",
+          "POKEMON_SL"
+        ]
+      },
+      "executable": {
+        "windows-x86_64": "pokemon-ds-wide/Pokemon Fulldex.exe",
+        "linux-x86_64": "pokemon-ds-wide-pc-linux-x86_64.AppImage"
+      },
+      "downloads": {
+        "windows-x86_64": {
+          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-pc-windows-x86_64.zip",
+          "sha256": "229613eb8789a5acfd43ce5a7885f3267b174c68b2ad7cf44881e2b488e8f600",
+          "size": 103566361,
+          "archive": "zip",
+          "entry": "pokemon-ds-wide/"
+        },
+        "linux-x86_64": {
+          "url": "https://github.com/mamesj/fulldex/releases/download/v1.9.2/pokemon-ds-wide-pc-linux-x86_64.AppImage",
+          "sha256": "f6a89046c25eb552863c2b84aaa8010a5584b546234c14dddfe3cfea1182566b",
+          "size": 110291448,
+          "archive": "none"
         }
       }
     }

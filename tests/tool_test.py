@@ -200,6 +200,30 @@ class Tool(unittest.TestCase):
         with_feature["feature"] = {"entry": "main.lua", "permissions": []}
         self.assertTrue(any("feature" in p for p in problems(with_feature)))
 
+    def test_engine_app_args_and_hex_games(self):
+        manifest = copy.deepcopy(plugin_tool.load_json(REPO / "examples" / "jdoe.wiiu-cemu" / "plugin.json"))
+        comp = manifest["components"][0]
+        comp["ecp"]["level"] = 0
+        comp["args"] = ["--rom", "{content}"]
+        comp["games"] = {"offset": 264, "length": 8, "encoding": "hex", "codes": ["005D050000000400"]}
+        self.assertEqual(problems(manifest), [])
+
+        bad_hex = copy.deepcopy(manifest)
+        bad_hex["components"][0]["games"]["codes"] = ["005D0500000004GG"]
+        self.assertTrue(any("games.codes[0]" in p for p in problems(bad_hex)))
+
+        bad_len = copy.deepcopy(manifest)
+        bad_len["components"][0]["games"]["codes"] = ["005D"]
+        self.assertTrue(any("games.codes[0]" in p for p in problems(bad_len)))
+
+        bad_ascii = copy.deepcopy(manifest)
+        bad_ascii["components"][0]["games"] = {"offset": 12, "length": 4, "codes": ["IPG"]}
+        self.assertTrue(any("games.codes[0]" in p for p in problems(bad_ascii)))
+
+        core_args = copy.deepcopy(plugin_tool.load_json(REPO / "plugins" / "emuden.gba" / "plugin.json"))
+        core_args["components"][0]["args"] = ["--rom", "{content}"]
+        self.assertTrue(any(".args" in p for p in problems(core_args, "official")))
+
 
 if __name__ == "__main__":
     unittest.main()

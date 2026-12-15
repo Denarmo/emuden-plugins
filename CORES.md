@@ -118,9 +118,18 @@ blueMSX runs MSX cartridges on C-BIOS 0.23 (BSD-2-Clause, https://cbios.sourcefo
 (release cores-msx-2026-11-14) hold the blueMSX Databases folder and only the three C-BIOS machines from
 libretro/blueMSX-libretro e3086eb; no proprietary MSX BIOS is included. Disk and tape games need a real BIOS and are not offered.
 
-GBA DS (`gbads`) is built from Denarmo/gba-ds (a fork of kyannon/gba-ds, GPL-3.0, on libmgba, MPL-2.0), not
-from the buildbot. It is the GBA core EmuDEN picks for the games it has a second-screen profile for (the `games`
-list in the GBA plugin, by ROM header code); every other GBA game keeps mGBA.
+GBA DS (`gbads`, v1.9.2) is built from Denarmo/gba-ds (a fork of kyannon/gba-ds v1.9.2, GPL-3.0, on libmgba,
+MPL-2.0), not from the buildbot, in release `cores-gbads-1.9.2` (earlier 1.5.2 in `cores-gbads-2026-11-14`). It is
+the GBA core EmuDEN picks for the games it has a second-screen profile for (347 ROM header codes in the GBA plugin's
+`games` list); every other GBA game keeps mGBA.
+
+Pokémon FullDex (`fulldex`, v1.9.2) is an optional standalone `engine-app` core from https://github.com/mamesj/fulldex
+(GPL-3.0-or-later), pinned directly to the unmodified upstream v1.9.2 release assets by SHA-256 (Windows zip, Linux
+AppImage, and Android APK with its signing certificate). It speaks no ECP (level 0): on Windows and Linux EmuDEN
+launches it with `--rom {content}` for compatible Pokémon titles across Nintendo DS, Game Boy Advance, Nintendo 3DS,
+Game Boy and Game Boy Color (matched by ROM header in each console plugin's `games` list); on Android EmuDEN opens
+compatible `.nds` games in `io.github.mamesj.pokemonds` via `ACTION_VIEW` (FullDex's Android importer currently accepts
+Nintendo DS ROMs only).
 
 DenNX (`nx2`, plugin `emuden.switch2`, GPL-3.0-or-later), the Switch 1 and Switch 2 engine, is EmuDEN's own, built from
 https://github.com/Denarmo/DenNX for Windows and Linux (x86_64) and packed by its `tools/package.py`

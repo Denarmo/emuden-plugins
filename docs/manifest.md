@@ -111,9 +111,9 @@ the core options that make the core draw that shape as the core's `option_hints`
 | `options_name` | no | The name the core reports for itself (`dolphin-emu`), whose letters and digits key its stored option values; the component id when left out |
 | `tuning` | no | Core option values chosen by device (below) |
 | `widescreen` | no | `{"options": {...}, "restart": false}`: the core options that make the picture widescreen |
-| `games` | no | `{"offset": 172, "length": 4, "codes": [...]}`: games this core plays instead of the console's chosen one, by the code in their header |
+| `games` | no | `{"offset": 172, "length": 4, "codes": [...]}` (optional `"encoding": "hex"` for binary byte sequences of `length * 2` hex characters): games this core or engine app plays instead of the console's chosen one, by bytes in their ROM header |
 | `downloads` | yes | Platform key (or `any`) to a download |
-| `ecp`, `executable`, `android` | engine app | [engines.md](engines.md#engine-app) |
+| `ecp`, `executable`, `args`, `android` | engine app | [engines.md](engines.md#engine-app) |
 
 `netplay` gives the Together page the core that plays the console's games linked, the way
 the real consoles linked (Game Boys by cable, DS by local wireless). The first core of the

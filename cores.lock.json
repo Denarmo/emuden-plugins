@@ -1307,29 +1307,29 @@
   "gbads:windows-x86_64": {
     "core": "gbads",
     "platform": "windows-x86_64",
-    "upstream": "https://github.com/Denarmo/gba-ds/tree/9a7dce1",
+    "upstream": "https://github.com/Denarmo/gba-ds/tree/7dc9c680",
     "license": "GPL-3.0-only",
-    "fetched": "2026-11-14",
-    "sha256": "7510a867a7faa4fb2a333fc030bde89cf528381b85874284edecc4bd96f45bd4",
-    "size": 617691
+    "fetched": "2026-12-15",
+    "sha256": "c15b58e5974b6d91d284bffdd04167976192687df3212da04e2014e6e212ca19",
+    "size": 1098128
   },
   "gbads:linux-x86_64": {
     "core": "gbads",
     "platform": "linux-x86_64",
-    "upstream": "https://github.com/Denarmo/gba-ds/tree/9a7dce1",
+    "upstream": "https://github.com/kyannon/gba-ds/releases/tag/v1.9.2",
     "license": "GPL-3.0-only",
-    "fetched": "2026-11-14",
-    "sha256": "2ed7c0f040fba91199318d39555785c651764607884591c5b299f4323d7ca41b",
-    "size": 640220
+    "fetched": "2026-12-15",
+    "sha256": "d78af156b9eb0b4d9b51a677a0b7949d4f3795b0561440ee5ad07c07ea86b2b1",
+    "size": 1087837
   },
   "gbads:android-arm64": {
     "core": "gbads",
     "platform": "android-arm64",
-    "upstream": "https://github.com/Denarmo/gba-ds/tree/9a7dce1",
+    "upstream": "https://github.com/Denarmo/gba-ds/tree/7dc9c680",
     "license": "GPL-3.0-only",
-    "fetched": "2026-11-14",
-    "sha256": "8c40f0e1e1e024968e449e8597587e73f8336d4f222027e61d142aa4ce3762c1",
-    "size": 698792
+    "fetched": "2026-12-15",
+    "sha256": "910b77071bccb5631f2c3e992e49f81609099a91e90537450ea49a4b7b36cad1",
+    "size": 1204298
   },
   "gpsp:windows-x86_64": {
     "core": "gpsp",
