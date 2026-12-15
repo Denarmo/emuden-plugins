@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 110,
-  "generated": "2026-12-15T17:28:13Z",
-  "expires": "2027-04-14T17:28:13Z",
+  "sequence": 111,
+  "generated": "2026-12-15T18:50:53Z",
+  "expires": "2027-04-14T18:50:53Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -96,6 +96,52 @@
       "download_hosts": [
         "github.com"
       ]
+    },
+    {
+      "id": "emuden.artemis",
+      "name": "PC Streaming (Artemis)",
+      "version": "1.0.0",
+      "kind": "console",
+      "engine": "libretro",
+      "publisher": "EmuDEN",
+      "summary": "Stream games and desktop from your PC using Artemis/Apollo/Sunshine with Warp ultra-low-latency frame pacing and automatic internet-quality tuning.",
+      "group": "pc",
+      "systems": [
+        {
+          "id": "pcstream",
+          "name": "PC Streaming",
+          "folder_aliases": [
+            "artemis",
+            "pcstream",
+            "moonlight",
+            "streaming"
+          ]
+        }
+      ],
+      "api": 1,
+      "needs": [
+        "engine.libretro",
+        "core.engine-app.1",
+        "settings.v1",
+        "presentation.buttons"
+      ],
+      "platforms": [
+        "windows-x86_64",
+        "linux-x86_64",
+        "android-arm64"
+      ],
+      "code": "cores",
+      "package": {
+        "url": "packages/emuden.artemis-1.0.0.emuplugin",
+        "sha256": "ee5161a98243a716dba37efc009e3e87e9ff2d0ef2a575b18d78878def921561",
+        "size": 4441
+      },
+      "download_size": {
+        "windows-x86_64": 0,
+        "linux-x86_64": 0,
+        "android-arm64": 0
+      },
+      "download_hosts": []
     },
     {
       "id": "emuden.atari2600",
@@ -1805,7 +1851,7 @@
     {
       "id": "emuden.switch2",
       "name": "Nintendo Switch 2 and Switch",
-      "version": "1.2.14",
+      "version": "1.2.15",
       "kind": "console",
       "engine": "switch2",
       "publisher": "EmuDEN",
@@ -1847,23 +1893,81 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.switch2-1.2.14.emuplugin",
-        "sha256": "85df27f1c940bf91f78f9f0a1b6290a856f0888eb66377574ca4c5e25fff1afc",
-        "size": 1651
+        "url": "packages/emuden.switch2-1.2.15.emuplugin",
+        "sha256": "6a02587ced07c6be6acbd723373c16ddf087f0c53955e1be4fd1c8bc01860f53",
+        "size": 1665
       },
       "download_size": {
-        "windows-x86_64": 52081210,
+        "windows-x86_64": 52410356,
         "linux-x86_64": 6307866,
-        "android-arm64": 9772646
+        "android-arm64": 10088838
       },
       "download_hosts": [
         "github.com"
       ]
     },
     {
+      "id": "emuden.switch2.mods",
+      "name": "Switch 2 Mod Browser",
+      "version": "1.0.0",
+      "kind": "feature",
+      "engine": "none",
+      "publisher": "EmuDEN",
+      "summary": "Browse, search, and install Switch 2 and Switch mods from GameBanana with selective sub-mod bundle picking, instant enable/disable toggles, and Change mods support.",
+      "group": "",
+      "systems": [],
+      "api": 1,
+      "needs": [
+        "kind.feature",
+        "feature.lua.1",
+        "feature.mods.1",
+        "feature.tr.1"
+      ],
+      "platforms": [
+        "windows-x86_64",
+        "linux-x86_64",
+        "linux-aarch64",
+        "macos-arm64",
+        "android-arm64"
+      ],
+      "code": "none",
+      "package": {
+        "url": "packages/emuden.switch2.mods-1.0.0.emuplugin",
+        "sha256": "2734b363ac5628c2005b5e2854dbfc05e16ad74f9f13f436e71712aa8f3b70f2",
+        "size": 15652
+      },
+      "download_size": {
+        "windows-x86_64": 0,
+        "linux-x86_64": 0,
+        "linux-aarch64": 0,
+        "macos-arm64": 0,
+        "android-arm64": 0
+      },
+      "download_hosts": [],
+      "permissions": [
+        "http",
+        "download",
+        "library.read",
+        "game.files"
+      ],
+      "http_hosts": [
+        "gamebanana.com",
+        "files.gamebanana.com",
+        "images.gamebanana.com",
+        "api.github.com",
+        "raw.githubusercontent.com"
+      ],
+      "open_hosts": [],
+      "browse_hosts": [],
+      "feature_systems": [
+        "switch2",
+        "switch"
+      ]
+    },
+    {
       "id": "emuden.sync.gdrive",
       "name": "Sync: Google Drive",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "kind": "feature",
       "engine": "none",
       "publisher": "EmuDEN",
@@ -1885,9 +1989,9 @@
       ],
       "code": "none",
       "package": {
-        "url": "packages/emuden.sync.gdrive-1.0.8.emuplugin",
-        "sha256": "0cbab84f18eba93f94e5bae5dc1f9c9eb58fa6a748b924e0c6f6c28a02f259f5",
-        "size": 19736
+        "url": "packages/emuden.sync.gdrive-1.0.9.emuplugin",
+        "sha256": "3c9f5b9389921665f34e49f5263d47ea622fe627f5fb5c21c3b89bf33076d7e9",
+        "size": 20598
       },
       "download_size": {
         "windows-x86_64": 0,
@@ -2488,7 +2592,6 @@
     "3c7471a9d5f8e0bcb01dc54e93ead5d6ba3c4a50c083a07865d12fd7a1f31d3f",
     "3c854dfdae74e2bf0b2b70bc022ecfc8a4a761895e10e4b2f6fc5b38d096cc4d",
     "3ed615662cb5368cfd6a7567dc56202f836bb40198204cfd084007e509daef18",
-    "3f71c97ac72ebeae4cd1098431b1c1b45b802ebc94e4f7ecc1cdea96dd02495a",
     "403c59e1cfdfa04a3e8a771d66beeed9f646a1d92eee7ca2b890b3875fea0b36",
     "405b6ac5d760b280a7537ba0496007ad9807c86f7a6eb9f471bcbe15ac0fad85",
     "405e33556dcf4300a30cd6ad8b0ff49e87eae0a1ea1b4f372ada7a89212f2302",
@@ -2521,8 +2624,8 @@
     "7e205538eaeda4299e9e1db13b9b00280506fbe80fd85d66167f97719b555bb6",
     "80001b75315b34f3eb5cdf3b6f7d99f300f47bc7c7a9418305e6565633ad8e67",
     "82b930cbe64e5ae057ccc9891cca2d395e4360f36394369f316a94d9c653c232",
-    "832c445184a38ab82b3937cc46a6a91c81b6b3107fadfcce79e3f4c818558c69",
     "847a246dc5e093a5c062a36e2dafbf5e7adda05ce0f65b644a7d40ae26975cc4",
+    "8888003dbba58f6d3b7a53c4ce23c77cf33bda02f7df0db5dcb9c8593086e1b4",
     "88c732afc53072b299978bd2d1b1f2f3dbe499b642b9d48eaa51ca205d3029ce",
     "8907ba28610703e9276703a9323ffc26fdde02ef33a287f512e5907bdb54daa0",
     "894ba10ad6a98bd43846ee3330b08bce6f34e8d4b78453943d35d256f47aa03f",
@@ -2552,6 +2655,7 @@
     "a7720e2652c482847d5e040f29c1d495254f8ce24e3a8e49a88c2c8ab14786fb",
     "aabdd1309913bd3e86dc497fd451b0cf681a9d1264767876a6fa038f7a862c0d",
     "ac7d3e391f0962b54c0978c40c2ba4430ae585c1046ce51bc76acd9f702a6c4a",
+    "af13af561edea89e0233e22eafa3348a018976dd3f6e761a1b691d9c049c0a27",
     "af1e87811f4298ceca72eb1ac00f9ab8996dd17afd25ee3270b6f44a91dbf962",
     "af9a2b9db75cb183cea380823e96943559608a11c1966b959212eee4c93bade1",
     "b06f13abd1cbd97d00cbf321011cb6a9c1bd7b41676112703466fd3ad3ed81b2",

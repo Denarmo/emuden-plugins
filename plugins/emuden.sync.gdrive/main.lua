@@ -117,8 +117,10 @@ local function signed_out_page()
   local body = {
     { type = "text", text = "Keep your saves, save states and settings in a folder named "
         .. "EmuDEN in your Google Drive, and get them on your other devices." },
-    { type = "text", style = "caption", text = "EmuDEN only sees the files it created there. "
-        .. "Steam and PC games are never sent to Google Drive." },
+    { type = "text", style = "caption", text = "Google's device-login permission only lets EmuDEN "
+        .. "see files uploaded by EmuDEN itself — files dragged into Drive in a web browser stay "
+        .. "hidden. Use Upload game in Settings > Sync > Games (or enable Upload my games on a "
+        .. "device with your ROMs). Steam and PC games are never sent to Google Drive." },
   }
   if problem then body[#body + 1] = { type = "text", style = "warning", text = problem } end
   body[#body + 1] = { type = "button", id = "sign_in", label = "Sign in with Google",
@@ -164,7 +166,10 @@ local function signed_in_page()
   body[#body + 1] = { type = "button", id = "refresh", label = "Refresh", action = "refresh" }
   body[#body + 1] = { type = "button", id = "sign_out", label = "Sign out", action = "sign_out" }
   body[#body + 1] = { type = "text", style = "caption", text = "Files are in the EmuDEN folder "
-      .. "of your Google Drive. Steam and PC games are never sent there." }
+      .. "of your Google Drive. Google's device-login permission only lets EmuDEN see files uploaded "
+      .. "by EmuDEN itself — files added in a web browser stay hidden, so use Upload game under "
+      .. "Settings > Sync > Games (or enable Upload my games on a device with your ROMs). "
+      .. "Steam and PC games are never sent there." }
   return { title = "Google Drive", subtitle = account and account.name or nil, body = body }
 end
 

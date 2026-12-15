@@ -1424,11 +1424,11 @@
   "nx2:windows-x86_64": {
     "core": "nx2",
     "platform": "windows-x86_64",
-    "upstream": "https://github.com/Denarmo/DenNX/tree/8ca76d004d1385b125365f4a81c69fb1339f9ecc (DenNX, EmuDEN's Switch 1 and Switch 2 engine, built locally)",
+    "upstream": "https://github.com/Denarmo/DenNX/tree/ad360e2c5bd610c8b912481572223d1f3592931b (DenNX, EmuDEN's Switch 1 and Switch 2 engine, built locally)",
     "license": "GPL-3.0-or-later",
-    "fetched": "2026-12-10",
-    "sha256": "44fe752a3a8bd10c04c8c0da86ea5cd8ab2ee448d6f3b6ce3ebbc98ebbf42d89",
-    "size": 51858886
+    "fetched": "2026-12-15",
+    "sha256": "8888003dbba58f6d3b7a53c4ce23c77cf33bda02f7df0db5dcb9c8593086e1b4",
+    "size": 52410356
   },
   "nx2:linux-x86_64": {
     "core": "nx2",
@@ -1442,11 +1442,11 @@
   "nx2:android-arm64": {
     "core": "nx2",
     "platform": "android-arm64",
-    "upstream": "https://github.com/Denarmo/DenNX/tree/03b46ffe6909916387589c6fea3f109a46b320a2 (DenNX, EmuDEN's Switch 1 and Switch 2 engine, Android app, built locally)",
+    "upstream": "https://github.com/Denarmo/DenNX/tree/ad360e2c5bd610c8b912481572223d1f3592931b (DenNX, EmuDEN's Switch 1 and Switch 2 engine, Android app, built locally)",
     "license": "GPL-3.0-or-later",
-    "fetched": "2026-12-10",
-    "sha256": "87091fd66a72c972254c9d8cdca4fb36023791833cab567c876bf1a4ddf1587e",
-    "size": 15118359
+    "fetched": "2026-12-15",
+    "sha256": "af13af561edea89e0233e22eafa3348a018976dd3f6e761a1b691d9c049c0a27",
+    "size": 10088838
   },
   "fulldex:windows-x86_64": {
     "core": "fulldex",

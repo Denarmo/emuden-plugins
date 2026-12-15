@@ -127,6 +127,16 @@ return function(auth)
       if not found or (file.modifiedTime or "") > (found.modifiedTime or "") then found = file end
     end)
     if not ok then return nil, err end
+    if found or not folder then return found end
+    -- Fall back to case-insensitive matching for folders (e.g. Games/Switch2).
+    local wanted = name:lower()
+    local q_any = util.quote(parent) .. " in parents and trashed = false and mimeType = '" .. FOLDER .. "'"
+    local ok2, err2 = search(q_any, FILE_FIELDS, function(file)
+      if type(file.name) == "string" and file.name:lower() == wanted then
+        if not found or (file.modifiedTime or "") > (found.modifiedTime or "") then found = file end
+      end
+    end)
+    if not ok2 then return nil, err2 end
     return found
   end
 
@@ -266,8 +276,47 @@ return function(auth)
     return search_folder(dir, found)
   end
 
+  local CATEGORIES = {}
+  for _, name in ipairs(util.CATEGORIES) do CATEGORIES[name] = true end
+
+  -- Lowercase category and system folder names ("Games/Switch2/Sub/Game.nsp" ->
+  -- "games/switch2/Sub/Game.nsp") so util.refused and the host's console filters match.
+  local function normalize_path(path, is_folder)
+    if type(path) ~= "string" or path == "" then return path end
+    local parts = {}
+    for part in path:gmatch("[^/]+") do
+      parts[#parts + 1] = part
+    end
+    if #parts == 0 then return path end
+    local cat = parts[1]:lower()
+    if not CATEGORIES[cat] then return path end
+    parts[1] = cat
+    if cat == "config" then
+      if #parts >= 2 and parts[2]:lower() == "games" then
+        parts[2] = "games"
+        if #parts >= 3 and (is_folder or #parts >= 4) then
+          parts[3] = parts[3]:lower()
+        end
+      end
+    elseif cat ~= "bios" then
+      if #parts >= 2 and (is_folder or #parts >= 3) then
+        parts[2] = parts[2]:lower()
+      end
+    end
+    return table.concat(parts, "/")
+  end
+
+  local function normalize_prefix(prefix)
+    if type(prefix) ~= "string" or prefix == "" then return prefix end
+    local trailing = prefix:sub(-1) == "/"
+    local norm = normalize_path(prefix, true)
+    if trailing and norm:sub(-1) ~= "/" then norm = norm .. "/" end
+    return norm
+  end
+
   function drive.list(prefix)
-    local dir = type(prefix) == "string" and prefix:match("^([^/]+/[^/]+)/$")
+    local prefix_norm = type(prefix) == "string" and normalize_prefix(prefix) or nil
+    local dir = type(prefix_norm) == "string" and prefix_norm:match("^([^/]+/[^/]+)/$")
     if dir then return list_folder(dir) end
     local id, err = ensure_root()
     if not id then return nil, err end
@@ -279,16 +328,22 @@ return function(auth)
       if paths[file_id] then return paths[file_id] end
       local file = by_id[file_id]
       if not file or depth > 32 or type(file.parents) ~= "table" then return nil end
-      local parent = path_of(file.parents[1], depth + 1)
-      if not parent then return nil end
-      paths[file_id] = parent == "" and file.name or parent .. "/" .. file.name
-      return paths[file_id]
+      for _, pid in ipairs(file.parents) do
+        local parent = path_of(pid, depth + 1)
+        if parent then
+          paths[file_id] = parent == "" and file.name or parent .. "/" .. file.name
+          return paths[file_id]
+        end
+      end
+      return nil
     end
     folders, files = { [""] = id }, {}
     local out, seen = {}, {}
     for file_id, file in pairs(by_id) do
-      local path = path_of(file_id, 0)
-      if path and file.mimeType == FOLDER then
+      local raw_path = path_of(file_id, 0)
+      local is_folder = file.mimeType == FOLDER
+      local path = raw_path and normalize_path(raw_path, is_folder) or nil
+      if path and is_folder then
         folders[path] = file_id
       elseif path and not util.refused(path) then
         local entry = entry_of(file)
@@ -303,7 +358,7 @@ return function(auth)
       end
     end
     for path, entry in pairs(seen) do
-      if not prefix or path:sub(1, #prefix) == prefix then
+      if not prefix_norm or prefix_norm == "" or path:sub(1, #prefix_norm) == prefix_norm then
         out[#out + 1] = { path = path, size = entry.size, modified = entry.modified,
                           rev = entry.version }
       end
@@ -323,12 +378,21 @@ return function(auth)
     return lookup(path)
   end
 
-  -- progress(done, total) is the host's; it takes den.http.request's fraction as well.
+  -- progress(done, total) is the host's; den.http.request sends (fraction, received, total).
   function drive.get(path, local_path, progress)
     local file, err = known(path)
     if not file then return nil, err or "not found" end
+    local on_prog = progress and function(fraction, received, total)
+      if total and total > 0 then
+        progress(received, total)
+      elseif received and received > 0 then
+        progress(received, file.size or 0)
+      elseif fraction and fraction >= 0 then
+        progress(fraction, 0)
+      end
+    end or nil
     local response, why = call{ url = API .. "/files/" .. file.id .. "?alt=media",
-                                to_file = local_path, on_progress = progress }
+                                to_file = local_path, on_progress = on_prog }
     if not response then return nil, why end
     if response.status == 404 then
       files[path] = nil
@@ -355,13 +419,17 @@ return function(auth)
     return response and (response.status == 404 or response.status == 410)
   end
 
+  local function int_str(n)
+    return string.format("%.0f", n or 0)
+  end
+
   -- How much of the upload Google has. The next offset; or the finished upload's answer;
   -- or nil and the answer when the session is lost or the question failed.
   local function uploaded(session, size)
-    local response = call({ url = session, method = "PUT",
-                            headers = { ["Content-Range"] = "bytes */" .. size } }, true)
+    local response, err = call({ url = session, method = "PUT", follow_redirects = false,
+                                 headers = { ["Content-Range"] = "bytes */" .. int_str(size) } }, true)
     if done(response) then return nil, response end
-    if not response or response.status ~= 308 then return nil, nil, response end
+    if not response or response.status ~= 308 then return nil, nil, response, err end
     local last = tonumber((util.header(response, "range") or ""):match("^bytes=0%-(%d+)$"))
     return last and last + 1 or 0
   end
@@ -390,15 +458,18 @@ return function(auth)
       local kept = den.storage.get(key)
       if type(kept) == "table" and kept.size == size and kept.modified == stamp
           and type(kept.session) == "string" then
-        local at, finished, lost = uploaded(kept.session, size)
+        local at, finished, lost, lost_err = uploaded(kept.session, size)
         if finished then
           den.storage.remove(key)
           return finished
         end
         if at then
           session, offset = kept.session, at
-        elseif not gone(lost) then
-          return nil, "no connection" -- kept for the next run
+        elseif lost and lost.status and lost.status >= 400 and lost.status < 500
+            and lost.status ~= 408 and lost.status ~= 429 then
+          den.storage.remove(key) -- expired or invalid session: start a fresh upload session
+        else
+          return nil, lost_err or "no connection" -- kept for the next run
         end
       end
       if not session then
@@ -407,7 +478,7 @@ return function(auth)
                                     method = method, body = den.json.encode(meta),
                                     headers = { ["Content-Type"] = "application/json; charset=UTF-8",
                                                 ["X-Upload-Content-Type"] = mime,
-                                                ["X-Upload-Content-Length"] = tostring(size) } }
+                                                ["X-Upload-Content-Length"] = int_str(size) } }
         if not response then return nil, err end
         session = util.header(response, "location")
         if response.status ~= 200 or not session then return response end
@@ -419,12 +490,13 @@ return function(auth)
         if progress then progress(offset, size) end
         if stopping() then return nil, "cancelled" end
         local length = math.min(drive.CHUNK, size - offset)
-        local response = call({ url = session, method = "PUT", body_file = local_path,
-                                body_offset = offset, body_length = length,
-                                headers = { ["Content-Type"] = mime,
-                                            ["Content-Range"] = string.format("bytes %d-%d/%d", offset,
-                                                                              offset + length - 1, size) } },
-                              true)
+        local response, put_err = call({ url = session, method = "PUT", body_file = local_path,
+                                         body_offset = offset, body_length = length,
+                                         follow_redirects = false,
+                                         headers = { ["Content-Type"] = mime,
+                                                     ["Content-Range"] = string.format("bytes %.0f-%.0f/%.0f", offset,
+                                                                                       offset + length - 1, size) } },
+                                       true)
         local status = response and response.status or 0
         if done(response) then
           den.storage.remove(key)
@@ -439,7 +511,7 @@ return function(auth)
           return response
         else
           failures = failures + 1
-          if failures > 4 then return response or nil, "no connection" end
+          if failures > 4 then return response or nil, put_err or "no connection" end
           backoff(failures, response)
           local at, finished, gone_now = uploaded(session, size)
           if finished then
@@ -501,6 +573,7 @@ return function(auth)
   function drive.delete(path)
     local file, err = known(path)
     if err then return nil, err end
+    den.storage.remove("upload:" .. path)
     if not file then return true end
     local response, why = json_call("PATCH", API .. "/files/" .. file.id .. "?fields=id",
                                     { trashed = true })
