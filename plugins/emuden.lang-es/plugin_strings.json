@@ -1,0 +1,20 @@
+{
+  "emuden.switch2": {
+    "Switch 2 and Switch games with DenNX, EmuDEN's own engine, downloaded like a core (an app of its own on Android). Decrypted dumps only; no firmware or keys.": "Juegos de Switch 2 y Switch con DenNX, el motor propio de EmuDEN, descargado como un núcleo (una app propia en Android). Solo volcados descifrados; sin firmware ni claves."
+  },
+  "emuden.gpu-turnip": {
+    "Open-source Mesa Turnip Vulkan driver (Mainline v32, A6xx/A7xx/A8xx Gen8) for Android standalone engines.": "Controlador Vulkan de código abierto Mesa Turnip (Mainline v32, A6xx/A7xx/A8xx Gen8) para motores independientes en Android."
+  },
+  "emuden.n3ds": {
+    "Nintendo 3DS games with Azahar. Decrypted dumps only; no BIOS, firmware or keys.": "Juegos de Nintendo 3DS con Azahar. Solo volcados descifrados; sin BIOS, firmware ni claves."
+  },
+  "emuden.artemis": {
+    "Audio channel layout streamed from the host PC.": "Disposición de canales de audio transmitida desde el PC anfitrión.",
+    "Stereo (2.0)": "Estéreo (2.0)",
+    "Surround 5.1": "Envolvente 5.1",
+    "Surround 7.1": "Envolvente 7.1"
+  },
+  "emuden.tune.protondb": {
+    "Proton: {}": "Proton: {}"
+  }
+}

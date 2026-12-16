@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 111,
-  "generated": "2026-12-15T18:50:53Z",
-  "expires": "2027-04-14T18:50:53Z",
+  "sequence": 112,
+  "generated": "2026-12-16T00:29:30Z",
+  "expires": "2027-04-15T00:29:30Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -787,7 +787,7 @@
     {
       "id": "emuden.lang-es",
       "name": "Español",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "kind": "interface",
       "engine": "none",
       "publisher": "EmuDEN",
@@ -808,9 +808,9 @@
       ],
       "code": "none",
       "package": {
-        "url": "packages/emuden.lang-es-1.0.3.emuplugin",
-        "sha256": "048351005a4f61ff816d5b05d6c7081194c3f050aedc4c5fd7e04e7f3eaf53f3",
-        "size": 25413
+        "url": "packages/emuden.lang-es-1.0.4.emuplugin",
+        "sha256": "a169fcdab4213b8e19a27003be4dafe11f77fbcdabf557be832f77e07d20ed0f",
+        "size": 40199
       },
       "download_size": {
         "windows-x86_64": 0,
