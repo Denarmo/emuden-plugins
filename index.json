@@ -4,9 +4,9 @@
     "name": "EmuDEN",
     "homepage": ""
   },
-  "sequence": 116,
-  "generated": "2026-12-17T04:04:45Z",
-  "expires": "2027-04-16T04:04:45Z",
+  "sequence": 117,
+  "generated": "2026-12-17T04:23:19Z",
+  "expires": "2027-04-16T04:23:19Z",
   "plugins": [
     {
       "id": "emuden.32x",
@@ -502,11 +502,11 @@
     {
       "id": "emuden.gba",
       "name": "Game Boy Advance",
-      "version": "1.5.3",
+      "version": "1.5.4",
       "kind": "console",
       "engine": "libretro",
       "publisher": "EmuDEN",
-      "summary": "Game Boy Advance games with mGBA.",
+      "summary": "Game Boy Advance games with DenPocket.",
       "group": "nintendo",
       "systems": [
         {
@@ -529,14 +529,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.gba-1.5.3.emuplugin",
-        "sha256": "67461fe4fb1c4b289b947133961c0133564af119174b2cd09b38e075e8099807",
-        "size": 3944
+        "url": "packages/emuden.gba-1.5.4.emuplugin",
+        "sha256": "c6240dc36bc90533315bff2c6c1af31167cb86be92a3475c43b34ae11acb7599",
+        "size": 2212
       },
       "download_size": {
-        "windows-x86_64": 31896492,
-        "linux-x86_64": 2154999,
-        "android-arm64": 30266536
+        "windows-x86_64": 20779909,
+        "linux-x86_64": 1067162,
+        "android-arm64": 19602175
       },
       "download_hosts": [
         "github.com"
@@ -1002,11 +1002,11 @@
     {
       "id": "emuden.nds",
       "name": "Nintendo DS",
-      "version": "1.3.3",
+      "version": "1.3.4",
       "kind": "console",
       "engine": "libretro",
       "publisher": "EmuDEN",
-      "summary": "Nintendo DS games with melonDS.",
+      "summary": "Nintendo DS games with DenPocket.",
       "group": "nintendo",
       "systems": [
         {
@@ -1031,14 +1031,14 @@
       ],
       "code": "cores",
       "package": {
-        "url": "packages/emuden.nds-1.3.3.emuplugin",
-        "sha256": "9d6056882a17f6888f38e9dc53ae35083f6b82a6410ad92c4eb5c399f0fdf0c2",
-        "size": 2964
+        "url": "packages/emuden.nds-1.3.4.emuplugin",
+        "sha256": "ae2670f428f1b6fff0ada30dd38f7479f442c121ea6b6a812fcec45e931aaefe",
+        "size": 2556
       },
       "download_size": {
-        "windows-x86_64": 34828741,
+        "windows-x86_64": 24810286,
         "linux-x86_64": 4306414,
-        "android-arm64": 31796750
+        "android-arm64": 22336687
       },
       "download_hosts": [
         "github.com"
@@ -2632,7 +2632,6 @@
     "894ba10ad6a98bd43846ee3330b08bce6f34e8d4b78453943d35d256f47aa03f",
     "89821a79f422fcc87062511db141228ba91e18f4bc06bb8ccb40490f8386b370",
     "8d93599820d6d483256dc9aa93c8841e4f3180c323c5100a583d9f0f96fd4dbe",
-    "910b77071bccb5631f2c3e992e49f81609099a91e90537450ea49a4b7b36cad1",
     "917d92b74b3d002854267320bfdff88c744f90197302fac5bf11a4300a3b64a2",
     "9207f7bb9c9462421e2d9cc8bf7e5a2269de39bce90f5784ddb1475bce625a50",
     "9294d6361f9d8680c16cdcd8c00a8056369845327b39b7da0d7b26481715279a",
@@ -2672,7 +2671,6 @@
     "bf2075fa46a526e889999acc438ac85123ab62731d4aaeb787b0446d2fcfbd0d",
     "c02b734757c69fa58f6b68b3a9bb03e83307d2469dde5536f431ee492d302c63",
     "c100aeb16529ebb155087764e240a2306df232d9d35d5c597af9c72c0f475361",
-    "c15b58e5974b6d91d284bffdd04167976192687df3212da04e2014e6e212ca19",
     "c50891805ca46d2da21acae042dd05fcad7168cba09a45c533455951a8857a8b",
     "c85f75d2b0e7eaf212b93717046c099c4e8ea53b69c4099ed0a267f8ebda29b4",
     "ce396dd57fc4d4183f64a2d5f352fc2e4aa8bcc829bc48e280a0601fa46c6b9d",
@@ -2685,13 +2683,10 @@
     "d2a6bdc66eb4d9d94a7c1fdfa131c1855d0e14048405590a9525cf33b07ece8f",
     "d6620e03da13317513f62e09d04489d2f48e1216402eaed805ccce68d63c05de",
     "d762da9f1bdc4d246ee322dec5776d10c9ddf2380180189b1df011c8968b3de4",
-    "d78af156b9eb0b4d9b51a677a0b7949d4f3795b0561440ee5ad07c07ea86b2b1",
     "d7b1d3e29e2053ef458b94e280f26ceb016db5beb05881227411056f5d25a3fa",
     "dc367dd9bd7cd639266f90a1a32b5b3d8b42e465ad537274b398e59eb354754e",
-    "dca215f73ca0d51aa3190ae7a4d1ba1408ea0c944130fbe928b3f872bc5a5a0c",
     "dd102732b00ea119a15a7ea1ab859a9e56d7e8d858a6050e1804b146368dc1cc",
     "dde1c05f77ec826fda570a03728d5ab95764a3a9fdf79f5582dddfe7b287994f",
-    "deade2ca668bac4a0151bffc73e55686b008259d500924921cca46d3fb73fccf",
     "e2a220b62dd9a7b412143db713ebe726c1ee23ad3533b0a00f94e89d75a9ee42",
     "e58f11e98164dbf99b801d93303092f8d524421f00bdafba881faf1e358c2beb",
     "e5aac8cf7b7bd3ed06cf3bbfaf16ebd713f2008b25ee3f5e147fd9ee8c27ae8e",
