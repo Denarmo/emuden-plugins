@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "id": "emuden.n3ds",
   "name": "Nintendo 3DS",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "kind": "console",
   "engine": "libretro",
   "publisher": "EmuDEN",
@@ -82,12 +82,68 @@
         "rcheevos_console": 62
       },
       "cores": [
+        "denpocket",
         "azahar"
       ],
-      "default_core": "azahar"
+      "default_core": "denpocket"
     }
   ],
   "components": [
+    {
+      "id": "denpocket",
+      "type": "libretro-core",
+      "name": "DenPocket",
+      "license": "GPL-3.0-or-later",
+      "gpu": "opengl",
+      "version": "1.0.0",
+      "options_name": "DenPocket",
+      "homepage": "https://github.com/Denarmo/DenPocket",
+      "downloads": {
+        "windows-x86_64": {
+          "url": "https://github.com/Denarmo/emuden-plugins/releases/download/cores-denpocket-1.0.0/denpocket-windows-x86_64-1.0.0.zip",
+          "sha256": "d80da0721e77059029b8165e829871892302dc891174187e830d31ae1776b3c7",
+          "size": 19600683,
+          "archive": "zip",
+          "entry": "denpocket_libretro.dll"
+        },
+        "android-arm64": {
+          "url": "https://github.com/Denarmo/emuden-plugins/releases/download/cores-denpocket-1.0.0/denpocket-android-arm64-1.0.0.zip",
+          "sha256": "e33e297363d37b62386c4b7f0edc031778bf053be57bfef02311caac47df1bb6",
+          "size": 18789804,
+          "archive": "zip",
+          "entry": "denpocket_libretro_android.so"
+        }
+      },
+      "option_hints": {
+        "denpocket_3ds_layout": "default",
+        "denpocket_3ds_swap_screen": "Top",
+        "denpocket_3ds_render_3d": "off"
+      },
+      "tuning": {
+        "denpocket_3ds_resolution_factor": [
+          {
+            "min_tier": "very_high",
+            "min_screen_height": 1080,
+            "value": "4",
+            "describe": "3DS 4x"
+          },
+          {
+            "min_tier": "high",
+            "value": "3",
+            "describe": "3DS 3x"
+          },
+          {
+            "min_tier": "mid",
+            "value": "2",
+            "describe": "3DS 2x"
+          },
+          {
+            "value": "1",
+            "describe": "3DS 1x"
+          }
+        ]
+      }
+    },
     {
       "id": "azahar",
       "type": "libretro-core",
